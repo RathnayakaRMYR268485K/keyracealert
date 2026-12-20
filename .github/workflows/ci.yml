@@ -10,6 +10,9 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.12', '3.14']
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -17,7 +20,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: ${{ matrix.python-version }}
           cache: pip
       - run: pip install -r requirements.txt
 
@@ -36,5 +39,5 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: evaluation-gate-evidence
+          name: evaluation-gate-evidence-py${{ matrix.python-version }}
           path: evidence/local_eval_*

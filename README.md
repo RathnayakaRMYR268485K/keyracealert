@@ -132,11 +132,26 @@ tests/                         20 pytest tests
 
 ## Quick start (offline, no AWS needed)
 
-Python 3.11-3.13.
+Python 3.11 to 3.14 (tested on 3.14.6 and 3.13).
+
+Windows PowerShell with Python 3.14:
+
+```powershell
+git clone https://github.com/RathnayakaRMYR268485K/keyracealert
+cd keyracealert
+py -3.14 -m venv .venv
+# if activation is blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+macOS / Linux, plus the checks:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/prepare_full_dataset.py          # optional: data/election_sequence.csv is committed
 python ml_pipeline/local_eval_test.py           # PASS  -> exit 0
