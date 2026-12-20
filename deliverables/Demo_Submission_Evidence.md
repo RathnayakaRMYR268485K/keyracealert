@@ -1,7 +1,7 @@
 # Demonstration and supporting evidence
 
 **Recorded demo (≤ 5 min):** `<paste YouTube unlisted / OneDrive link>`  
-*Offline walkthrough (local API-key gateway + mock Bedrock, captioned): `election_desk_demo_offline.mp4`. Re-record against AWS for the final submission so authenticated inference hits the deployed endpoint.*
+*Offline one-take walkthrough with voice-over (local API-key gateway + mock Bedrock): `election_desk_demo_voiceover.mp4`. Re-record against AWS for the final submission so authenticated inference hits the deployed endpoint.*
 **Repository:** https://github.com/RathnayakaRMYR268485K/keyracealert · **Technical note:** [Technical_Decision_Note.pdf](Technical_Decision_Note.pdf)
 
 Replace each `<...>` with a link or a screenshot committed under `evidence/` (screenshots: PNG,
