@@ -30,7 +30,6 @@ from backend.election_meta import (CANDIDATE_CARD, CANDIDATE_COLORS, CANDIDATE_I
 
 W, H, FPS = 1280, 720, 10
 RED, WHITE, INK, MUTED = (204, 0, 0), (255, 255, 255), (17, 17, 17), (150, 152, 156)
-PANEL, EDGE, TILE = (34, 35, 39), (85, 88, 95), (52, 54, 59)
 OUT_DIR = ROOT / "output"
 
 
@@ -74,9 +73,10 @@ def background() -> Image.Image:
     d.rectangle([0, 0, W, 56], fill=RED)
     d.text((20, 8), "ELECTION NIGHT IN SRI LANKA", font=font(26), fill=WHITE)
     d.text((22, 38), "2024 PRESIDENTIAL ELECTION  ·  ELECTION DESK", font=font(11, False), fill=WHITE)
-    for box in ([880, 70, 1260, 470], [20, 484, 1260, 708]):
-        d.rectangle(box, fill=PANEL, outline=EDGE)
-        d.rectangle([box[0], box[1], box[2], box[1] + 4], fill=RED)
+    for box in ([20, 484, 1260, 708],):
+        d.rectangle(box, fill=(165, 167, 171))
+        d.rectangle([box[0], box[1], box[2], box[1] + 28], fill=WHITE)
+        d.rectangle([box[0], box[1], box[0] + 10, box[1] + 28], fill=RED)
     return img
 
 
@@ -128,25 +128,34 @@ def render_frame(df, idx: int, grow: float) -> Image.Image:
     nat = dl.national_tally(df, idx)
     draw_key_race_alert(d, row, grow)
 
-    # nationwide panel: X / 182 counter, progress, cumulative bars
-    d.text((896, 84), "NATIONWIDE CUMULATIVE", font=font(16), fill=WHITE)
-    d.text((896, 108), f"{nat['counted']} / {TOTAL_RESULTS}", font=font(40), fill=WHITE)
-    d.text((1244, 140), "RESULTS REPORTED", font=font(11), fill=MUTED, anchor="rd")
-    d.rectangle([896, 160, 1244, 166], fill=EDGE)
-    d.rectangle([896, 160, 896 + int(348 * nat["counted"] / TOTAL_RESULTS), 166], fill=WHITE)
-    max_pct = max(60.0, max(b["pct"] for b in nat["breakdown"]) + 5)
-    for i, b in enumerate(nat["breakdown"]):
-        y0 = 182 + i * 56
-        d.text((896, y0), b["short"], font=font(14), fill=WHITE)
-        bw = int(220 * b["pct"] / max_pct)
-        d.rectangle([896, y0 + 20, 896 + max(bw, 2), y0 + 44], fill=color(b["key"]))
-        d.text((904 + bw, y0 + 32), f"{b['pct']:.2f}%", font=font(14), fill=WHITE, anchor="lm")
-        d.text((1244, y0), f"{b['votes']:,}", font=font(12, False), fill=MUTED, anchor="ra")
+    # nationwide board: same white rows + coloured % box as the Key Race Alert
+    d.rectangle([880, 70, 1260, 112], fill=WHITE)
+    d.rectangle([880, 70, 948, 112], fill=RED)
+    d.text((914, 81), "NATION", font=font(12), fill=WHITE, anchor="mm")
+    d.text((914, 99), "WIDE", font=font(12), fill=WHITE, anchor="mm")
+    d.text((958, 91), "SRI LANKA", font=font(24), fill=INK, anchor="lm")
+    d.text((1250, 91), f"{nat['counted']} / {TOTAL_RESULTS}", font=font(20), fill=RED, anchor="rm")
+    d.rectangle([880, 118, 1260, 126], fill=(111, 113, 118))
+    d.rectangle([880, 118, 880 + int(380 * nat["counted"] / TOTAL_RESULTS), 126], fill=RED)
+    ranked = sorted(nat["breakdown"], key=lambda b: b["votes"], reverse=True)
+    for i, b in enumerate(ranked):
+        k, y0 = b["key"], 134 + i * 64
+        first, last, party, _ = CANDIDATE_CARD[k]
+        d.rectangle([880, y0, 1260, y0 + 58], fill=WHITE)
+        d.rectangle([880, y0, 920, y0 + 58], fill=color(k))
+        d.text((900, y0 + 22), CANDIDATE_INITIALS[k], font=font(12), fill=text_color(k), anchor="mm")
+        if party:
+            d.text((900, y0 + 40), party, font=font(9, False), fill=text_color(k), anchor="mm")
+        d.text((928, y0 + 4), first, font=font(11, False), fill=INK)
+        d.text((928, y0 + 18), last if len(last) < 13 else last[:12] + ".", font=font(16), fill=INK)
+        d.text((928, y0 + 52), f"{b['votes']:,}", font=font(14), fill=INK, anchor="ld")
+        d.rectangle([1160, y0, 1260, y0 + 58], fill=color(k))
+        d.text((1210, y0 + 29), f"{b['pct']:.1f}%", font=font(22), fill=text_color(k), anchor="mm")
 
     # district portal + 22 grid
     dt = dl.district_tally(df, idx, row.district)
-    d.text((36, 494), f"DISTRICT PORTAL  ·  {row.district.upper()}  ·  {dt['reported']} / {dt['total']} REPORTED",
-           font=font(16), fill=WHITE)
+    d.text((38, 490), f"DISTRICT PORTAL  ·  {row.district.upper()}  ·  {dt['reported']} / {dt['total']} REPORTED",
+           font=font(16), fill=INK)
     x0, total = 36, max(dt["valid_votes"], 1)
     for b in dt["breakdown"]:
         w = int(1208 * b["votes"] / total)
@@ -161,10 +170,10 @@ def render_frame(df, idx: int, grow: float) -> Image.Image:
         t = tallies[name]
         lead = color(t["leader_key"]) if t["leader_key"] else (107, 110, 117)
         active = name == row.district
-        d.rectangle([gx, gy, gx + tw, gy + th], fill=TILE, outline=WHITE if active else EDGE, width=3 if active else 1)
-        d.rectangle([gx, gy, gx + 7, gy + th], fill=lead)
-        d.text((gx + 13, gy + 10), name if len(name) < 12 else name[:11] + ".", font=font(13), fill=WHITE)
-        d.text((gx + 13, gy + 38), f"{t['reported']} / {t['total']}", font=font(18), fill=WHITE if active else MUTED)
+        d.rectangle([gx, gy, gx + tw, gy + th], fill=WHITE, outline=RED if active else WHITE, width=3)
+        d.rectangle([gx, gy + th - 9, gx + tw, gy + th], fill=lead)
+        d.text((gx + 8, gy + 8), (name if len(name) < 12 else name[:11] + ".").upper(), font=font(12), fill=INK)
+        d.text((gx + 8, gy + 30), f"{t['reported']} / {t['total']}", font=font(18), fill=RED if active else INK)
     return img
 
 

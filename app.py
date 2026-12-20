@@ -12,7 +12,6 @@ import html
 import time
 from pathlib import Path
 
-import plotly.graph_objects as go
 import streamlit as st
 
 from backend import data_loader as dl
@@ -37,7 +36,7 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@400;700&display=swap');
 .stApp { background: radial-gradient(circle at 20% 0%, #6a6d73 0%, #3d3f44 45%, #1a1b1e 100%); color: #f4f6fb; }
 html, body, [class*="css"] { font-family: 'Roboto Condensed', sans-serif; }
-section[data-testid="stSidebar"] { background: #1f2024; border-right: 3px solid #cc0000; }
+section[data-testid="stSidebar"] { background: linear-gradient(180deg,#3a3c41,#1f2024); border-right: 4px solid #cc0000; }
 h1, h2, h3, h4 { font-family: 'Oswald', sans-serif !important; letter-spacing: .5px; color: #fff !important; }
 .topbar { display:flex; justify-content:space-between; align-items:center; background:linear-gradient(90deg,#b30000,#e4002b 55%,#7a0000);
   padding:10px 18px; border-radius:6px; box-shadow:0 4px 18px rgba(0,0,0,.45); }
@@ -75,22 +74,55 @@ h1, h2, h3, h4 { font-family: 'Oswald', sans-serif !important; letter-spacing: .
 .kra .pct { width:200px; font-family:'Oswald'; font-weight:700; font-size:44px; display:flex; align-items:center; justify-content:center; }
 .kra .pct sup { font-size:24px; margin-left:2px; }
 .kra .foot { margin-top:8px; color:#1d1d1f; font-weight:700; font-size:14px; letter-spacing:.4px; }
-.panel { background:rgba(28,29,33,.9); border:1px solid #55585f; border-top:4px solid #cc0000; border-radius:6px; padding:12px 16px; margin-top:12px; }
-.panel h4 { margin:0 0 6px 0; font-size:18px; }
-.portal { border-top-color:#ffffff; box-shadow:0 0 22px rgba(255,255,255,.3); }
-.kv { display:flex; gap:18px; flex-wrap:wrap; font-size:14px; color:#d6d8dc; }
-.kv b { color:#fff; font-size:17px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:6px; }
-.tile { background:#2b2d32; border:1px solid #55585f; border-left:6px solid #6b6e75; border-radius:4px; padding:5px 7px; font-size:12px; }
-.tile b { display:block; font-family:'Oswald'; font-size:14px; }
-.tile.active { outline:3px solid #ffffff; box-shadow:0 0 14px #ffffff; }
-.badge { display:inline-block; padding:2px 8px; border-radius:3px; font-size:12px; font-weight:700; margin:2px 4px 2px 0; }
-.ok { background:#0f7a3a; } .warn { background:#b36b00; } .bad { background:#a10000; } .info { background:#24508f; }
-.briefing { font-size:17px; line-height:1.45; }
-.headline { font-family:'Oswald'; font-size:24px; color:#f2c200; }
-.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12.5px; white-space:pre-wrap; background:#1a1b1e;
-  padding:8px; border-radius:4px; border:1px solid #55585f; }
-.ticker { margin-top:14px; background:#cc0000; padding:6px 12px; font-family:'Oswald'; letter-spacing:1px; border-radius:4px; }
+.panel { margin-top:12px; padding:12px 14px 14px; border-radius:6px; color:#111;
+  background:linear-gradient(180deg,#d9dadc 0%,#b5b7bb 60%,#9a9ca1 100%); box-shadow:0 6px 22px rgba(0,0,0,.4); }
+.ph { display:flex; align-items:stretch; margin:0 0 10px 0; background:#fff; color:#111; font-family:'Oswald'; font-weight:700;
+  font-size:24px; text-transform:uppercase; line-height:1.1; }
+.ph .n { padding:6px 12px; display:flex; align-items:center; }
+.ph .t { background:#cc0000; color:#fff; font-size:12px; line-height:1.05; padding:6px 8px; margin-right:12px; text-align:center;
+  min-width:58px; display:flex; flex-direction:column; justify-content:center; }
+.ph .r { margin-left:auto; display:flex; align-items:center; padding-right:10px; font-size:15px; color:#cc0000; }
+.panel p, .panel li { color:#111; }
+.portal { box-shadow:0 0 0 3px #fff, 0 6px 22px rgba(0,0,0,.4); }
+.kv { display:flex; gap:18px; flex-wrap:wrap; font-size:14px; color:#333; font-weight:700; }
+.kv b { color:#111; font-size:17px; font-family:'Oswald'; }
+.sbar { display:flex; align-items:center; gap:10px; background:linear-gradient(90deg,#6f7176,#8a8c91); padding:4px; margin:4px 0 6px; }
+.sbar .race { background:#fff; color:#111; font-family:'Oswald'; font-weight:700; font-size:16px; padding:0 8px; }
+.sbar span { color:#fff; font-family:'Oswald'; font-size:14px; text-transform:uppercase; }
+.meter { height:8px; background:#6f7176; margin:4px 0 2px; } .meter div { height:8px; background:#cc0000; }
+.crow { display:flex; align-items:stretch; background:#fff; margin-top:5px; height:46px; color:#111; font-family:'Oswald'; }
+.crow .pic { width:44px; display:flex; flex-direction:column; justify-content:center; align-items:center; font-weight:700; font-size:14px; line-height:1; }
+.crow .pic small { font-size:9px; font-weight:400; margin-top:2px; }
+.crow .who { flex:1; padding:2px 8px; line-height:1.02; } .crow .who .first { font-size:13px; } .crow .who .last { font-size:20px; font-weight:700; }
+.crow .votes { font-weight:700; font-size:20px; text-align:right; padding:2px 8px; display:flex; flex-direction:column; justify-content:flex-end; line-height:1.05; }
+.crow .votes small { font-size:11px; font-weight:400; color:#8a8a8a; }
+.crow .pct { width:96px; font-weight:700; font-size:26px; display:flex; align-items:center; justify-content:center; }
+.crow .pct sup { font-size:14px; }
+.grid { display:grid; grid-template-columns:repeat(11,minmax(0,1fr)); gap:5px; }
+.tile { min-width:0; background:#fff; color:#111; border-bottom:7px solid #8a8c91; padding:4px 7px; font-size:12px; font-weight:700; }
+.tile b { display:block; font-family:'Oswald'; font-size:13px; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tile.active { outline:3px solid #cc0000; }
+.legend { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.legend span { font-family:'Oswald'; font-weight:700; font-size:13px; padding:2px 8px; }
+.badge { display:inline-block; padding:2px 8px; font-family:'Oswald'; font-size:13px; font-weight:600; letter-spacing:.3px; margin:2px 4px 2px 0; color:#fff; }
+.ok { background:#1d7a3a; } .warn { background:#d06a00; } .bad { background:#cc0000; } .info { background:#55585f; }
+.story { background:#fff; padding:10px 14px; margin-top:8px; }
+.briefing { font-size:17px; line-height:1.45; color:#111; }
+.headline { font-family:'Oswald'; font-weight:700; font-size:26px; color:#111; text-transform:uppercase; border-left:8px solid #cc0000;
+  padding-left:10px; margin-bottom:6px; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12.5px; white-space:pre-wrap; background:#1f2024; color:#f1f1f1;
+  padding:8px; margin-top:6px; }
+.sect { display:flex; align-items:stretch; margin:22px 0 4px; background:#fff; box-shadow:0 4px 14px rgba(0,0,0,.35); }
+.sect .t { background:#cc0000; color:#fff; font-family:'Oswald'; font-weight:700; font-size:13px; line-height:1.05; padding:6px 10px; text-align:center; }
+.sect .n { color:#111; font-family:'Oswald'; font-weight:700; font-size:30px; padding:2px 14px; text-transform:uppercase; }
+.ticker { margin-top:14px; display:flex; font-family:'Oswald'; letter-spacing:1px; }
+.ticker b { background:#cc0000; color:#fff; padding:6px 12px; } .ticker span { background:#fff; color:#111; padding:6px 12px; flex:1; }
+section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3 { background:#fff; color:#111 !important; border-left:10px solid #cc0000;
+  padding:4px 10px !important; text-transform:uppercase; font-size:18px !important; }
+section[data-testid="stSidebar"] .mono { background:#2b2d32; }
+div[data-testid="stExpander"] { background:#d9dadc; color:#111; border:none; }
+div[data-testid="stExpander"] summary { background:#fff; color:#111; border-left:10px solid #cc0000; font-family:'Oswald'; }
+div[data-testid="stExpander"] p, div[data-testid="stExpander"] strong { color:#111; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -208,36 +240,40 @@ if ss.last_seen_idx != idx:  # new arrival -> focus its district portal
     ss.last_seen_idx = idx
 
 
-# ---------------------------------------------------------------------------- charts
-def bars(breakdown: list[dict], height: int = 250) -> go.Figure:
-    order = list(reversed(breakdown))
-    fig = go.Figure(go.Bar(
-        x=[b["pct"] for b in order], y=[b["short"] for b in order], orientation="h",
-        marker_color=[CANDIDATE_COLORS[b["key"]] for b in order],
-        text=[f"{b['votes']:,}  ({b['pct']:.2f}%)" for b in order], textposition="outside",
-        textfont=dict(color="#ffffff", size=14, family="Oswald"), cliponaxis=False,
-        hovertemplate="%{y}: %{x:.2f}%<extra></extra>"))
-    fig.update_layout(height=height, margin=dict(l=10, r=130, t=6, b=6), paper_bgcolor="rgba(0,0,0,0)",
-                      plot_bgcolor="rgba(0,0,0,0)", xaxis=dict(visible=False, range=[0, max(60, max(b['pct'] for b in breakdown) + 5)]),
-                      yaxis=dict(tickfont=dict(color="#ffffff", size=14, family="Oswald")), showlegend=False)
-    return fig
+# ---------------------------------------------------------------------------- CNN-style building blocks
+def cand_rows(breakdown: list[dict], css: str = "crow") -> str:
+    """Ranked white candidate rows with vote count, lead margin and a coloured % box (CNN Key Race Alert look)."""
+    ranked = sorted(breakdown, key=lambda b: b["votes"], reverse=True)
+    lead = ranked[0]["votes"] - ranked[1]["votes"] if ranked[0]["votes"] else 0
+    out = []
+    for i, b in enumerate(ranked):
+        k = b["key"]
+        first, last, party, tag = CANDIDATE_CARD[k]
+        col, txt = CANDIDATE_COLORS[k], CANDIDATE_TEXT_COLORS[k]
+        inc = f"<span class='inc'>{tag}</span>" if tag and css == "row" else ""
+        ahead = f"<small>{lead:,} AHEAD</small>" if i == 0 and lead else ""
+        out.append(f"<div class='{css}'><div class='pic' style='background:{col};color:{txt}'>{CANDIDATE_INITIALS[k]}"
+                   f"<small>{party}</small></div><div class='who'><div class='first'>{first}{inc}</div>"
+                   f"<div class='last'>{last}</div></div><div class='votes'>{ahead}{b['votes']:,}</div>"
+                   f"<div class='pct' style='background:{col};color:{txt}'>{b['pct']:.1f}<sup>%</sup></div></div>")
+    return "".join(out)
+
+
+def panel_head(tag: str, title: str, right: str = "") -> str:
+    t = "<br>".join(html.escape(w) for w in tag.split())
+    return (f"<div class='ph'><div class='t'>{t}</div><div class='n'>{html.escape(title)}</div>"
+            f"<div class='r'>{html.escape(right)}</div></div>")
+
+
+def section(tag: str, title: str) -> None:
+    t = "<br>".join(html.escape(w) for w in tag.split())
+    st.markdown(f"<div class='sect'><div class='t'>{t}</div><div class='n'>{html.escape(title)}</div></div>", unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------------------- top bar + key race alert
 def key_race_alert(row) -> str:
     card = dl.key_race_card(row)
-    rows = []
-    for b in card["rows"]:
-        k = b["key"]
-        first, last, party, tag = CANDIDATE_CARD[k]
-        col, txt = CANDIDATE_COLORS[k], CANDIDATE_TEXT_COLORS[k]
-        inc = f"<span class='inc'>{tag}</span>" if tag else ""
-        ahead = f"<small>{b['ahead']:,} AHEAD</small>" if b["ahead"] else ""
-        rows.append(
-            f"<div class='row'><div class='pic' style='background:{col};color:{txt}'>{CANDIDATE_INITIALS[k]}<small>{party}</small></div>"
-            f"<div class='who'><div class='first'>{first}{inc}</div><div class='last'>{last}</div></div>"
-            f"<div class='votes'>{ahead}{b['votes']:,}</div>"
-            f"<div class='pct' style='background:{col};color:{txt}'>{b['pct']:.1f}<sup>%</sup></div></div>")
+    rows = [cand_rows(card["rows"], css="row")]
     return (f"<div class='kra'><div class='head'><div class='tag'>KEY<br>RACE<br>ALERT</div>"
             f"<div class='title'>{html.escape(card['title'])}</div>"
             f"<div class='num'>RESULT<b>#{int(row.release_order)}</b>{html.escape(row.announced_at)}</div></div>"
@@ -256,52 +292,41 @@ st.markdown(f"""
 </div>
 {kra_html}""", unsafe_allow_html=True)
 
-left, right = st.columns([1.1, 1])
-with left:
-    st.markdown(f"<div class='panel'><h4>📍 {html.escape(row.display_name).upper()}</h4>"
-                f"<div class='kv'><span>Valid <b>{int(row.valid_votes):,}</b></span><span>Rejected <b>{int(row.rejected_votes):,}</b></span>"
-                f"<span>Registered <b>{int(row.registered_voters):,}</b></span><span>Turnout <b>{row.turnout_pct:.2f}%</b></span></div></div>",
-                unsafe_allow_html=True)
-    st.plotly_chart(bars(dl.vote_breakdown(row)), key="division_bars", use_container_width=True, config={"displayModeBar": False})
-with right:
-    st.markdown(f"<div class='panel'><h4>🇱🇰 NATIONWIDE CUMULATIVE COUNT</h4>"
-                f"<div class='kv'><span>Results <b>{nat['counted']} / {TOTAL_RESULTS}</b></span>"
-                f"<span>Districts reporting <b>{nat['districts_reporting']} / 22</b></span>"
-                f"<span>Valid votes <b>{nat['valid_votes']:,}</b></span></div></div>", unsafe_allow_html=True)
-    st.progress(nat["counted"] / TOTAL_RESULTS)
-    st.plotly_chart(bars(nat["breakdown"]), key="national_bars", use_container_width=True, config={"displayModeBar": False})
-
-# ---------------------------------------------------------------------------- district portal
 tallies = dl.all_district_tallies(df, idx)
-pl, pr = st.columns([1, 1.25])
-with pl:
+left, right = st.columns(2)
+with left:
+    head = panel_head("NATION WIDE", "Sri Lanka", f"{nat['counted']} / {TOTAL_RESULTS}")
+    st.markdown(f"<div class='panel'>{head}"
+                f"<div class='sbar'><div class='race'>PRESIDENT</div><span>Cumulative count · {nat['districts_reporting']} / 22 districts reporting</span></div>"
+                f"<div class='meter'><div style='width:{100 * nat['counted'] / TOTAL_RESULTS:.1f}%'></div></div>"
+                f"{cand_rows(nat['breakdown'])}"
+                f"<div class='kv' style='margin-top:8px'><span>Valid votes <b>{nat['valid_votes']:,}</b></span>"
+                f"<span>Results <b>{nat['counted']} / {TOTAL_RESULTS}</b></span></div></div>", unsafe_allow_html=True)
+with right:
     district = st.selectbox("Inspect a District Portal (all 22)", list(DISTRICTS), key="inspect_district")
     dt = dl.district_tally(df, idx, district)
     active = " portal" if district == row.district else ""
-    st.markdown(f"<div class='panel{active}'><h4>🗂 DISTRICT PORTAL · {district.upper()} · "
-                f"{dt['reported']} / {dt['total']} REPORTED</h4>"
-                f"<div class='kv'><span>Leader <b>{html.escape(dt['leader'] or '—')}</b></span>"
-                f"<span>Valid votes <b>{dt['valid_votes']:,}</b></span></div></div>", unsafe_allow_html=True)
-    if dt["reported"]:
-        st.plotly_chart(bars(dt["breakdown"], 220), key="district_bars", use_container_width=True, config={"displayModeBar": False})
-        st.caption("Reported: " + ", ".join(dt["reported_names"]))
-    else:
-        st.info("No results from this district yet.")
-with pr:
-    tiles = []
-    for t in tallies:
-        color = CANDIDATE_COLORS[t["leader_key"]] if t["leader_key"] else "#6b6e75"
-        cls = "tile active" if t["district"] == row.district else "tile"
-        tiles.append(f"<div class='{cls}' style='border-left-color:{color}'><b>{t['district']}</b>"
-                     f"{t['reported']} / {t['total']}</div>")
-    st.markdown("<div class='panel'><h4>🗺 22 DISTRICT PORTALS</h4><div class='grid'>" + "".join(tiles) +
-                "</div><div class='kv' style='margin-top:8px'>" +
-                "".join(f"<span><span class='badge' style='background:{CANDIDATE_COLORS[k]}'>&nbsp;</span>{n}</span>"
-                        for k, n in [("akd", "AKD"), ("sajith", "Sajith"), ("ranil", "Ranil"), ("namal", "Namal"),
-                                     ("others", "Others")]) + "</div></div>", unsafe_allow_html=True)
+    body = (cand_rows(dt["breakdown"]) + "<div class='kv' style='margin-top:8px'>"
+            f"<span>Valid votes <b>{dt['valid_votes']:,}</b></span><span>Leader <b>{html.escape(dt['leader'] or '-')}</b></span></div>"
+            f"<p style='font-size:12.5px;margin:6px 0 0'>Reported: {html.escape(', '.join(dt['reported_names']))}</p>"
+            if dt["reported"] else "<div class='story'>No results from this district yet.</div>")
+    head = panel_head("DISTRICT PORTAL", district, f"{dt['reported']} / {dt['total']} reported")
+    st.markdown(f"<div class='panel{active}'>{head}"
+                f"<div class='sbar'><div class='race'>PRESIDENT</div><span>{html.escape(district)} district</span></div>{body}</div>",
+                unsafe_allow_html=True)
+
+tiles = []
+for t in tallies:
+    color = CANDIDATE_COLORS[t["leader_key"]] if t["leader_key"] else "#8a8c91"
+    cls = "tile active" if t["district"] == row.district else "tile"
+    tiles.append(f"<div class='{cls}' style='border-bottom-color:{color}'><b>{t['district']}</b>{t['reported']} / {t['total']}</div>")
+legend = "".join(f"<span style='background:{CANDIDATE_COLORS[k]};color:{CANDIDATE_TEXT_COLORS[k]}'>{n}</span>"
+                 for k, n in [("akd", "ANURA KUMARA"), ("sajith", "SAJITH"), ("ranil", "RANIL"), ("namal", "NAMAL"), ("others", "OTHERS")])
+st.markdown(f"<div class='panel'>{panel_head('22 DISTRICTS', 'District portals', 'colour = district leader')}"
+            f"<div class='grid'>{''.join(tiles)}</div><div class='legend'>{legend}</div></div>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------- AI intelligence layer
-st.markdown("### 🤖 AI INTELLIGENCE LAYER")
+section("AI DESK", "AI intelligence layer")
 a1, a2 = st.columns([1, 1.6])
 with a1:
     if pred.status == "OK":
@@ -316,7 +341,7 @@ with a1:
         rule = "High-Margin Stronghold" if facts["margin_pct"] >= 10 else "Tight Contest / Swing Division"
         body = (f"<span class='badge bad'>ML ENDPOINT UNAVAILABLE ({pred.http_status or 'n/a'})</span>"
                 f"<p>{html.escape(pred.error or '')}</p><p>Desk rule fallback (margin ≥ 10 pts): <b>{rule}</b></p>")
-    st.markdown(f"<div class='panel'><h4>SageMaker race classifier</h4>{body}"
+    st.markdown(f"<div class='panel'>{panel_head('ML MODEL', 'SageMaker race classifier')}<div class='story'>{body}</div>"
                 f"<div class='mono'>{html.escape(str(features))}</div></div>", unsafe_allow_html=True)
 with a2:
     b = outcome.briefing
@@ -331,19 +356,19 @@ with a2:
               f"{'PASS' if not outcome.safety_violations else 'BLOCKED'}</span>"]
     fb = (f"<p><span class='badge warn'>GRACEFUL DEGRADATION</span> {html.escape(outcome.fallback_reason)}</p>"
           if outcome.fallback_reason else "")
-    st.markdown(f"<div class='panel'><h4>📺 Yasitha Ramith Anchor Briefing (Amazon Bedrock)</h4>{''.join(badges)}{fb}"
-                f"<div class='headline'>{html.escape(b.headline)}</div>"
+    st.markdown(f"<div class='panel'>{panel_head('LIVE ANCHOR', 'Yasitha Ramith Anchor Briefing (Amazon Bedrock)')}{''.join(badges)}{fb}"
+                f"<div class='story'><div class='headline'>{html.escape(b.headline)}</div>"
                 f"<div class='briefing'>{html.escape(b.anchor_script)}</div>"
-                f"<p><b>Takeaway:</b> {html.escape(b.key_takeaway)} · <b>Confidence:</b> {b.confidence}</p></div>",
+                f"<p><b>Takeaway:</b> {html.escape(b.key_takeaway)} · <b>Confidence:</b> {b.confidence}</p></div></div>",
                 unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------- test console
 if ss.tests:
-    st.markdown("### 🧯 SAFETY & RELIABILITY TEST CONSOLE")
+    section("TEST DESK", "Safety & reliability test console")
     if "auth" in ss.tests:
         r = ss.tests["auth"]
         cls = "ok" if r["rejected"] else "bad"
-        st.markdown(f"<div class='panel'><h4>Unauthenticated request</h4><span class='badge {cls}'>HTTP {r['status']} · "
+        st.markdown(f"<div class='panel'>{panel_head('AUTH TEST', 'Unauthenticated request')}<span class='badge {cls}'>HTTP {r['status']} · "
                     f"{'REJECTED as expected' if r['rejected'] else 'NOT REJECTED'}</span>"
                     f"<div class='mono'>{html.escape(str(r['body']))}</div></div>", unsafe_allow_html=True)
     if ss.tests.get("guardrail"):
@@ -357,7 +382,7 @@ if ss.tests:
                                      force_unsafe_output=True)
             title = "Unsafe model output → output guardrail + local safety filter"
         blocked = test.source == "DETERMINISTIC_FALLBACK"
-        st.markdown(f"<div class='panel'><h4>{title}</h4>"
+        st.markdown(f"<div class='panel'>{panel_head('GUARD RAIL', title)}"
                     f"<span class='badge {'ok' if blocked else 'bad'}'>{'BLOCKED - unsafe text never reached the desk' if blocked else 'NOT BLOCKED'}</span>"
                     f"<span class='badge info'>GUARDRAIL: {html.escape(test.guardrail_status)}</span>"
                     f"<span class='badge warn'>{html.escape(test.fallback_reason or '')}</span>"
@@ -386,8 +411,8 @@ if show_audit:
         st.markdown("**Validated briefing (what reached the desk)**")
         st.json(outcome.briefing.model_dump())
 
-st.markdown(f"<div class='ticker'>▶ {nat['counted']} OF 182 RESULTS · NATIONAL LEADER: {html.escape(nat['leader']).upper()} "
-            f"{nat['leader_share_pct']:.2f}% · DATA: {html.escape(row.data_source)} · OBSERVER NOTES USE FABRICATED PII</div>",
+st.markdown(f"<div class='ticker'><b>LIVE</b><span>{nat['counted']} OF 182 RESULTS · NATIONAL LEADER: {html.escape(nat['leader']).upper()} "
+            f"{nat['leader_share_pct']:.2f}% · DATA: {html.escape(row.data_source)} · OBSERVER NOTES USE FABRICATED PII</span></div>",
             unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------- auto-play loop
