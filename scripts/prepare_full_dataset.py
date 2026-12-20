@@ -1,18 +1,26 @@
 """Build data/election_sequence.csv: 182 results across all 22 districts.
 
-Two modes:
+Modes:
 
-1. Ingest an approved public CSV (for example a transcription of the Election
-   Commission of Sri Lanka 2024 Presidential Election results):
+1. Real results (default): ingests data/raw/adaderana_presidential_2024_divisions.csv,
+   the final 2024 Presidential Election results for all 160 polling divisions and
+   22 postal results as published at https://election.adaderana.lk/presidential-election-2024/
+   (collected 2026-12-20; national totals match the official result exactly).
 
-       python scripts/prepare_full_dataset.py --source path/to/official_results.csv
+       python scripts/prepare_full_dataset.py
 
-   The source must contain one row per result with at least the columns listed in
-   REQUIRED_SOURCE_COLUMNS (column aliases in COLUMN_ALIASES are accepted).
+2. Any other approved CSV with the same columns (aliases in COLUMN_ALIASES accepted):
 
-2. Fallback generator (default, runs offline): builds all 182 results
-   (160 polling divisions + 22 district postal results) with vote counts that are
-   *synthetic but calibrated* to approximate district-level 2024 patterns.
+       python scripts/prepare_full_dataset.py --source path/to/results.csv
+
+3. Offline synthetic generator (no source file needed):
+
+       python scripts/prepare_full_dataset.py --synthetic
+
+Release order: the source does not publish the full announcement sequence. The last 13
+announcements are taken from the site's "Latest released results" panel (real); #1
+(Ratnapura postal) and #6 (Haputale) are demo anchors; the rest follow a reproducible
+simulated sequence (postal results mostly early). See assign_release_order().
 
 Either way, every row gets a `synthetic_observer_note` containing FABRICATED
 Sri Lankan PII (NIC numbers, mobile numbers, names, e-mail) so the PII masking
@@ -36,6 +44,7 @@ sys.path.insert(0, str(ROOT))
 from backend.election_meta import DISTRICTS, TOTAL_DISTRICTS, TOTAL_RESULTS, VOTE_COLUMNS, district_total_results  # noqa: E402
 
 OUTPUT = ROOT / "data" / "election_sequence.csv"
+REAL_SOURCE = ROOT / "data" / "raw" / "adaderana_presidential_2024_divisions.csv"
 SEED = 2024
 
 REQUIRED_SOURCE_COLUMNS = [
@@ -148,12 +157,26 @@ def generate_fallback(seed: int = SEED) -> pd.DataFrame:
     return assign_release_order(df, rng)
 
 
+# Final 13 announcements, oldest -> newest, from the "Latest released results" panel on
+# election.adaderana.lk (the panel lists newest first: Teldeniya was the last result).
+REAL_FINAL_RELEASES = [
+    ("Kalutara", "Beruwala"), ("Gampaha", "Negombo"), ("Gampaha", "Divulapitiya"),
+    ("Kalutara", "Bulathsinhala"), ("Gampaha", "Dompe"), ("Kalutara", "Agalawatta"),
+    ("Gampaha", "Ja-Ela"), ("Gampaha", "Wattala"), ("Gampaha", "Mahara"),
+    ("Kalutara", "Kalutara"), ("Gampaha", "Katana"), ("Gampaha", "Gampaha"), ("Kandy", "Teldeniya"),
+]
+
+
 def assign_release_order(df: pd.DataFrame, rng: random.Random) -> pd.DataFrame:
-    """Simulated release sequence: postal results mostly early, divisions through the night.
+    """Release sequence: postal results mostly early, divisions through the night.
 
     Pinned demo anchors: #1 Ratnapura Postal Votes, #6 Haputale (Badulla).
+    When present, the real final 13 announcements (REAL_FINAL_RELEASES) close the night.
     """
     df = df.copy()
+    key = list(zip(df["district"], df["division"]))
+    tail = [key.index(k) for k in REAL_FINAL_RELEASES if k in key]
+    tail_idx = [df.index[i] for i in tail] if len(tail) == len(REAL_FINAL_RELEASES) else []
     df["_t"] = [rng.uniform(0, 0.45) if t == "Postal Votes" else rng.uniform(0.08, 1.0)
                 for t in df["result_type"]]
     order = df.sort_values("_t").index.tolist()
@@ -166,7 +189,8 @@ def assign_release_order(df: pd.DataFrame, rng: random.Random) -> pd.DataFrame:
     for i in early:
         order.remove(i)
         order.insert(10, i)
-    order = [first] + order[:4] + [sixth] + order[4:]
+    order = [i for i in order if i not in tail_idx]
+    order = [first] + order[:4] + [sixth] + order[4:] + tail_idx
     df = df.loc[order].drop(columns="_t").reset_index(drop=True)
     df["release_order"] = range(1, len(df) + 1)
     return df
@@ -186,7 +210,8 @@ def ingest(source: Path) -> pd.DataFrame:
         lambda v: "Postal Votes" if "postal" in str(v).lower() else "Polling Division")
     if "total_polled" not in df.columns:
         df["total_polled"] = df[VOTE_COLUMNS].sum(axis=1) + df["rejected_votes"]
-    df["data_source"] = f"ingested:{source.name}"
+    df["data_source"] = ("adaderana.lk 2024 final results" if source.resolve() == REAL_SOURCE.resolve()
+                         else f"ingested:{source.name}")
     if "release_order" in df.columns:
         df = df.sort_values("release_order").reset_index(drop=True)
         df["release_order"] = range(1, len(df) + 1)
@@ -229,11 +254,12 @@ def validate(df: pd.DataFrame) -> None:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--source", type=Path, help="Official/approved results CSV to ingest")
+    parser.add_argument("--source", type=Path, default=REAL_SOURCE, help="results CSV to ingest (default: real 2024 results)")
+    parser.add_argument("--synthetic", action="store_true", help="use the offline synthetic generator instead")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args(argv)
 
-    df = ingest(args.source) if args.source else generate_fallback()
+    df = generate_fallback() if args.synthetic else ingest(args.source)
     df = finalise(df)
     validate(df)
     args.output.parent.mkdir(parents=True, exist_ok=True)

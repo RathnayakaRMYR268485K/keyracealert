@@ -1,6 +1,6 @@
 # Technical Decision Note - Election Desk AI Assistant (AWS)
 
-**Use case.** A TV results desk receives 182 results (160 polling divisions + 22 postal) on election night. A SageMaker-hosted classifier labels each result *High-Margin Stronghold* or *Tight Contest / Swing Division*; Amazon Bedrock (Claude Haiku 4.5) writes a validated JSON anchor briefing.
+**Use case.** A TV results desk receives 182 results (160 polling divisions + 22 postal; real 2024 counts from Ada Derana) on election night. A SageMaker-hosted classifier labels each result *High-Margin Stronghold* or *Tight Contest / Swing Division*; Amazon Bedrock (Claude Haiku 4.5) writes a validated JSON anchor briefing.
 
 ## 1. Architecture and implementation decisions
 - **SageMaker Pipelines with the AWS-managed scikit-learn container** (Train → Evaluate → Condition → Register/Fail): no custom image to build or patch; the workshop's raw JSON pipeline pattern keeps the definition version-controlled and unit-testable offline.

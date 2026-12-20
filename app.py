@@ -350,7 +350,7 @@ if show_audit:
         st.json(outcome.briefing.model_dump())
 
 st.markdown(f"<div class='ticker'>▶ {nat['counted']} OF 182 RESULTS · NATIONAL LEADER: {html.escape(nat['leader']).upper()} "
-            f"{nat['leader_share_pct']:.2f}% · DATA: {html.escape(row.data_source)} · SYNTHETIC PII FOR DEMO ONLY</div>",
+            f"{nat['leader_share_pct']:.2f}% · DATA: {html.escape(row.data_source)} · OBSERVER NOTES USE FABRICATED PII</div>",
             unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------- auto-play loop

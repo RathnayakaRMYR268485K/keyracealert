@@ -11,10 +11,9 @@ classifies every new result as a *High-Margin Stronghold* or a *Tight Contest / 
 from turnout, postal-vote ratio, top-two margin, minor-candidate share and rejected-vote rate, so
 producers know which races deserve airtime. A **managed foundation model** (Anthropic Claude on
 Amazon Bedrock with Bedrock Guardrails) turns the official numbers, the ML label and a field
-observer's note into a validated JSON "Live Anchor Briefing". Data: the polling-division
-structure of the 2024 election with synthetic vote counts calibrated to approximate public
-district-level patterns (an official results CSV can be ingested instead), and fabricated observer
-notes containing fake Sri Lankan NIC numbers, phone numbers and e-mails for PII testing; no real
+observer's note into a validated JSON "Live Anchor Briefing". Data: the real final 2024
+results for all 182 releases as published by Ada Derana (election.adaderana.lk), and fabricated
+observer notes containing fake Sri Lankan NIC numbers, phone numbers and e-mails for PII testing; no real
 personal data is used. Cloud platform: AWS. **Failure scenario:** if Bedrock times out or is
 throttled at the peak of the night, or returns an unsafe or ungrounded script (for example a
 claim that a result is "rigged" or a wrong vote share), the anchor could broadcast misinformation

@@ -1,0 +1,183 @@
+district,division,result_type,source_div_id,registered_voters,total_polled,rejected_votes,valid_votes,akd_votes,sajith_votes,ranil_votes,namal_votes,others_votes
+Colombo,Avissawella,Polling Division,Avissawella,129439,104989,2385,102604,47219,28767,19669,2929,4020
+Colombo,Dehiwala,Polling Division,Dehiwala,66062,47514,1172,46342,19338,12505,11565,1163,1771
+Colombo,Homagama,Polling Division,Homagama,207235,165417,3689,161728,91770,29912,29348,3979,6719
+Colombo,Colombo Central,Polling Division,Colombo-Central,118986,91504,2522,88982,20220,46063,19397,1123,2179
+Colombo,Colombo East,Polling Division,Colombo-East,67112,48728,1215,47513,18523,13637,12566,825,1962
+Colombo,Colombo West,Polling Division,Colombo-West,42048,28289,731,27558,7778,9697,8382,348,1353
+Colombo,Colombo North,Polling Division,Colombo-North,97620,71519,2276,69243,17978,32289,15692,954,2330
+Colombo,Borella,Polling Division,Borella,62623,46564,1078,45486,17290,15497,10188,1101,1410
+Colombo,Kaduwela,Polling Division,Kaduwela,198793,153789,3097,150692,84299,26538,30670,3095,6090
+Colombo,Kotte,Polling Division,Kotte,75810,55618,1360,54258,25123,11979,13725,1239,2192
+Colombo,Kolonnawa,Polling Division,Kolonnawa,142482,110673,2431,108242,49239,33127,20069,2350,3457
+Colombo,Ratmalana,Polling Division,Ratmalana,70250,51201,1274,49927,23282,12212,11091,1422,1920
+Colombo,Moratuwa,Polling Division,Moratuwa,120503,96736,1946,94790,45299,24319,19025,2843,3304
+Colombo,Colombo Postal Votes,Postal Votes,Postal-Votes-Col,35636,35249,1059,34190,20864,4080,7645,561,1040
+Colombo,Kesbewa,Polling Division,Kesbewa,190053,150341,3181,147160,83049,24312,29622,4076,6101
+Colombo,Maharagama,Polling Division,Maharagama,140699,108055,2380,105675,58692,17174,22782,2424,4603
+Gampaha,Attanagalla,Polling Division,Attanagalla,145602,117133,2159,114974,63916,28714,16223,2840,3281
+Gampaha,Biyagama,Polling Division,Biyagama,138720,110992,1947,109045,61452,20439,20314,3212,3628
+Gampaha,Katana,Polling Division,Katana,167689,129011,2412,126599,69944,33262,15984,4030,3379
+Gampaha,Kelaniya,Polling Division,Kelaniya,96376,72976,1707,71269,37049,17042,12452,2347,2379
+Gampaha,Divulapitiya,Polling Division,Divulapitiya,118718,95890,1763,94127,46362,28540,11013,5485,2727
+Gampaha,Ja-Ela,Polling Division,Ja-Ela,163461,124374,2384,121990,71351,27567,16907,2917,3248
+Gampaha,Gampaha,Polling Division,Gampaha,163087,129076,2286,126790,78778,22130,18138,3709,4035
+Gampaha,Dompe,Polling Division,Dompe,127767,104895,2226,102669,55130,24009,16750,3595,3185
+Kalutara,Agalawatta,Polling Division,Agalawatta,104424,85176,1448,83728,34139,29833,13518,3117,3121
+Kalutara,Bandaragama,Polling Division,Bandaragama,154272,126420,2403,124017,60752,33363,21996,3573,4333
+Gampaha,Minuwangoda,Polling Division,Minuwangoda,149482,120450,2222,118228,66829,28968,16480,2761,3190
+Gampaha,Wattala,Polling Division,Wattala,138957,105300,2526,102774,47505,32391,18094,1719,3065
+Gampaha,Mahara,Polling Division,Mahara,169884,134312,2571,131741,76417,26979,20818,3548,3979
+Gampaha,Gampaha Postal Votes,Postal Votes,Postal-Votes-Gampaha,52486,52005,1416,50589,33226,6383,9116,943,921
+Gampaha,Mirigama,Polling Division,Mirigama,132932,107360,2072,105288,56245,28642,14455,2975,2971
+Gampaha,Negombo,Polling Division,Negombo,115968,83996,1690,82306,45206,24484,9284,1112,2220
+Kalutara,Horana,Polling Division,Horana,140590,113953,2437,111516,54322,27090,23064,3024,4016
+Kalutara,Bulathsinhala,Polling Division,Bulathsinhala,86639,70832,1734,69098,28025,23773,11903,2693,2704
+Kalutara,Kalutara,Polling Division,Kalutara,127561,101657,1859,99798,52607,25006,17078,1997,3110
+Kalutara,Beruwala,Polling Division,Beruwala,130456,104555,1751,102804,44146,39007,14583,2414,2654
+Kalutara,Kalutara Postal Votes,Postal Votes,Postal-Votes-Kalutara,37348,36722,763,35959,21589,5465,7456,663,786
+Kalutara,Panadura,Polling Division,Panadura,125088,99534,2056,97478,48586,25032,17641,2666,3553
+Kandy,Galagedara,Polling Division,Galagedara,54236,43498,895,42603,18232,15568,5982,1224,1597
+Kalutara,Matugama,Polling Division,Matugama,117866,94912,1792,93120,43598,27738,16046,2580,3158
+Kandy,Nawalapitiya,Polling Division,Nawalapitiya,103976,83784,2714,81070,28929,28535,19470,969,3167
+Kandy,Harispattuwa,Polling Division,Harispattuwa,173626,137678,3067,134611,59456,50539,17182,2732,4702
+Kandy,Gampola,Polling Division,Gampola,113385,89948,2750,87198,28750,31503,21991,1652,3302
+Kandy,Patha Dumbara,Polling Division,Patha-Dumbara,93042,73133,1796,71337,26788,29760,10539,1367,2883
+Kandy,Kundasale,Polling Division,Kundasale,106339,84868,2100,82768,38452,27999,11628,1933,2756
+Kandy,Kandy Postal Votes,Postal Votes,Postal-Votes-Mnuwara,55797,55194,1494,53700,32295,9134,10635,702,934
+Kandy,Hewaheta,Polling Division,Hewaheta,74173,59218,1704,57514,19457,23658,10729,1469,2201
+Kandy,Mahanuwara,Polling Division,Mahanuwara,41303,30643,534,30109,13336,9083,6361,380,949
+Matale,Dambulla,Polling Division,Dambulla,143731,116008,2104,113904,53299,36684,16285,3263,4373
+Matale,Laggala,Polling Division,Laggala,73955,61277,1338,59939,20838,24828,9022,2756,2495
+Matale,Matale,Polling Division,Matale,90943,70670,1813,68857,27693,25117,11712,1691,2644
+Kandy,Uda Dumbara,Polling Division,Udu-Dumbara,61289,51003,981,50022,17226,22336,6280,2386,1794
+Kandy,Teldeniya,Polling Division,Teldeniya,50662,41231,1301,39930,14817,15332,7192,795,1794
+Kandy,Udunuwara,Polling Division,Udunuwara,89918,72400,1573,70827,33232,23326,10383,1367,2519
+Kandy,Yatinuwara,Polling Division,Yatinuwara,85893,68742,1550,67192,32909,19374,11196,1409,2304
+Kandy,Senkadagala,Polling Division,Senkadagala,87760,66329,1694,64635,30655,17851,13139,1018,1972
+Nuwara Eliya,Walapane,Polling Division,Walapane,86874,70724,2317,68407,17074,29896,15140,3008,3289
+Nuwara Eliya,Hanguranketha,Polling Division,Hanguranketha,73426,60835,1670,59165,22894,23309,9137,1358,2467
+Nuwara Eliya,Nuwara Eliya Postal Votes,Postal Votes,Postal-Votes-NEliya,19727,19511,536,18975,8946,4334,5087,308,300
+Matale,Rattota,Polling Division,Rattota,99695,78288,2182,76106,26528,31358,12567,2245,3408
+Nuwara Eliya,Nuwara Eliya-Maskeliya,Polling Division,NEliya-Maskeliya,340077,268584,8311,260273,38416,117232,91005,2689,10931
+Nuwara Eliya,Kotmale,Polling Division,Kotmale,85188,68924,1809,67115,17727,27043,18250,1458,2637
+Matale,Matale Postal Votes,Postal Votes,Postal-Votes-Matale,21667,21412,484,20928,12186,3816,4243,372,311
+Galle,Akmeemana,Polling Division,Akmeemana,103687,83360,1355,82005,45632,18731,12922,1990,2730
+Galle,Galle,Polling Division,Galle,83799,66221,1001,65220,34839,17935,9478,1220,1748
+Galle,Hiniduma,Polling Division,Hiniduma,103104,83698,1442,82256,35677,25388,14741,3013,3437
+Galle,Habaraduwa,Polling Division,Habaraduwa,85463,68823,1145,67678,35428,16929,10602,2041,2678
+Galle,Karandeniya,Polling Division,Karandeniya,77636,60370,807,59563,32895,15110,7032,2310,2216
+Galle,Baddegama,Polling Division,Baddegama,100243,81522,1591,79931,37301,23442,12963,3204,3021
+Galle,Bentara-Elpitiya,Polling Division,Bentara-Elpitiya,92167,73402,1265,72137,35612,19733,11595,2571,2626
+Galle,Balapitiya,Polling Division,Balapitiya,54973,41544,723,40821,20096,12339,5345,1689,1352
+Galle,Ambalangoda,Polling Division,Ambalangoda,79794,63483,1169,62314,33026,17453,7428,2245,2162
+Matara,Devinuwara,Polling Division,Devinuwara,81870,64430,968,63462,34690,19516,5701,1775,1780
+Matara,Akuressa,Polling Division,Akuressa,98112,80406,1281,79125,41067,21265,12154,1678,2961
+Matara,Deniyaya,Polling Division,Deniyaya,104770,83889,1921,81968,36007,24580,14479,3098,3804
+Matara,Kamburupitiya,Polling Division,Kamburupitiya,82533,67044,1164,65880,35076,18548,8265,1802,2189
+Matara,Hakmana,Polling Division,Hakmana,95213,77020,1370,75650,35101,21442,13273,2608,3226
+Galle,Ratgama,Polling Division,Ratgama,80860,61871,1116,60755,30323,17157,8004,3236,2035
+Matara,Matara,Polling Division,Matara,92643,74902,1111,73791,43827,16822,9661,1489,1992
+Galle,Galle Postal Votes,Postal Votes,Postal-Votes-Galle,41437,41067,927,40140,25892,5338,7226,863,821
+Hambantota,Beliatta,Polling Division,Beliatta,79751,65198,959,64239,34321,16820,5460,5385,2253
+Matara,Matara Postal Votes,Postal Votes,Postal-Votes-Matara,30882,30497,593,29904,19712,4041,5088,543,520
+Matara,Weligama,Polling Division,Weligama,100152,79828,1279,78549,42182,21248,10628,1969,2522
+Hambantota,Mulkirigala,Polling Division,Mulkirigala,106421,87940,1414,86526,41086,26614,9192,6250,3384
+Hambantota,Tissamaharama,Polling Division,Tissamaharama,181846,150248,2037,148211,72907,55815,7007,8289,4193
+Hambantota,Hambantota Postal Votes,Postal Votes,Postal-Votes-Htota,22167,21998,449,21549,14482,3397,2502,819,349
+Hambantota,Tangalle,Polling Division,Tangalle,130755,108121,1584,106537,59117,28857,9056,5964,3543
+Jaffna,Chavakachcheri,Polling Division,Chavakachcheri,55829,33449,2263,31186,2692,10956,6160,75,11303
+Jaffna,Kopay,Polling Division,Kopay,62449,40104,2817,37287,2541,12639,7654,81,14372
+Jaffna,Manipay,Polling Division,Manipay,60144,39974,2644,37330,2886,11609,8871,84,13880
+Jaffna,Kankesanturai,Polling Division,Kankesanturai,45989,29737,2144,27593,1935,8708,6587,66,10297
+Jaffna,Kilinochchi,Polling Division,Kilinochchi,97251,69280,4695,64585,2805,30571,7182,102,23925
+Jaffna,Nallur,Polling Division,Nallur,50853,33386,1860,31526,3835,7464,8804,76,11347
+Jaffna,Jaffna,Polling Division,Jaffna,37355,26028,1242,24786,2186,7058,7080,43,8419
+Jaffna,Point Pedro,Polling Division,Point Pedro,39681,24536,1548,22988,1806,6100,5162,47,9873
+Jaffna,Kayts,Polling Division,Kayts,24860,17202,1028,16174,593,3687,5155,31,6708
+Vanni,Mannar,Polling Division,Mannar,86509,65494,2082,63412,4276,28491,17181,125,13339
+Vanni,Mullaitivu,Polling Division,Mullaitivu,83323,58845,3560,55285,3453,28301,7117,215,16199
+Vanni,Vavuniya,Polling Division,Vavuniya,122860,89203,3395,85808,11591,33731,24018,671,15797
+Vanni,Vanni Postal Votes,Postal Votes,Postal-Votes-Vanni,13389,13108,344,12764,2092,4899,4257,68,1448
+Jaffna,Udupiddy,Polling Division,Udupiddy,41255,24169,1586,22583,1670,5996,5259,36,9622
+Jaffna,Vaddukkoddai,Polling Division,Vaddukkoddai,52092,34026,2437,31589,1887,8749,7367,80,13506
+Jaffna,Jaffna Postal Votes,Postal Votes,Postal-Votes-Jaffna,25429,25150,1089,24061,2250,7640,9277,79,4815
+Batticaloa,Batticaloa,Polling Division,Batticaloa,203232,151599,3861,147738,24168,64068,41538,247,17717
+Digamadulla,Potuvil,Polling Division,Potuvil,178557,130430,2057,128373,18053,70942,30263,1397,7718
+Digamadulla,Kalmunai,Polling Division,Kalmunai,80368,58150,950,57200,10937,26873,15686,93,3611
+Digamadulla,Ampara,Polling Division,Ampara,172611,144256,1962,142294,60292,53410,18577,5630,4385
+Batticaloa,Kalkudah,Polling Division,Kalkudah,131380,94798,2360,92438,7504,45325,24782,165,14662
+Batticaloa,Padiruppu,Polling Division,Padiruppu,101958,68188,2420,65768,4681,26512,18845,128,15602
+Digamadulla,Sammanturai,Polling Division,Sammanturai,97118,70567,1103,69464,8569,41791,15344,132,3628
+Batticaloa,Batticaloa Postal Votes,Postal Votes,Postal-Votes-Bcaloa,13116,12939,235,12704,2479,3205,5967,19,1034
+Digamadulla,Digamadulla Postal Votes,Postal Votes,Postal-Votes-Dmadulla,26778,26557,491,26066,11120,7368,6719,318,541
+Trincomalee,Trincomalee,Polling Division,Trincomalee,101481,76427,2508,73919,12976,31371,15403,466,13703
+Trincomalee,Trincomalee Postal Votes,Postal Votes,Postal-Votes-Trinco,14964,14780,317,14463,5480,4537,3630,129,687
+Trincomalee,Seruwila,Polling Division,Seruwila,80269,65576,1317,64259,22724,26527,8603,1283,5122
+Trincomalee,Mutur,Polling Division,Mutur,119211,88499,1679,86820,8706,58153,12860,305,6796
+Kurunegala,Dambadeniya,Polling Division,Dambadeniya,97305,78300,1318,76982,36650,22434,13444,2301,2153
+Kurunegala,Galgamuwa,Polling Division,Galgamuwa,106867,87296,1146,86150,39180,32418,7972,3915,2665
+Kurunegala,Bingiriya,Polling Division,Bingiriya,95467,74319,1123,73196,31750,25745,10108,3267,2326
+Kurunegala,Dodangaslanda,Polling Division,Dodangaslanda,74218,58649,1029,57620,28051,19469,6059,2092,1949
+Kurunegala,Kuliyapitiya,Polling Division,Kuliyapitiya,106344,84579,1375,83204,36555,26879,14217,3142,2411
+Kurunegala,Kurunegala,Polling Division,Kurunegala,97155,76927,1278,75649,39512,22988,9520,1817,1812
+Kurunegala,Katugampola,Polling Division,Katugampola,101613,81770,1346,80424,36538,24647,14134,2725,2380
+Kurunegala,Mawathagama,Polling Division,Mawathagama,98616,78295,1415,76880,38221,24760,9083,2615,2201
+Kurunegala,Polgahawela,Polling Division,Polgahawela,80742,64612,1182,63430,31859,19876,8272,1837,1586
+Kurunegala,Panduwasnuwara,Polling Division,Panduwasnuwara,77970,62919,914,62005,27883,22328,7746,2316,1732
+Kurunegala,Nikaweratiya,Polling Division,Nikaweratiya,99694,80596,1432,79164,34275,30228,8400,3776,2485
+Kurunegala,Hiriyala,Polling Division,Hiriyala,104903,83744,1273,82471,40870,28608,7757,2773,2463
+Puttalam,Nattandiya,Polling Division,Nattandiya,101819,68269,1047,67222,36963,18623,7922,1713,2001
+Puttalam,Anamaduwa,Polling Division,Anamaduwa,127434,98492,1786,96706,42455,33749,12462,4262,3778
+Puttalam,Puttalam Postal Votes,Postal Votes,Postal-Votes-Pulam,14967,14713,290,14423,8614,3044,2335,219,211
+Puttalam,Puttalam,Polling Division,Puttalam,171296,124021,2417,121604,31457,68403,15870,1476,4398
+Puttalam,Chillaw,Polling Division,Chillaw,131506,95741,1494,94247,47231,29179,11650,3172,3015
+Kurunegala,Yapahuwa,Polling Division,Yapahuwa,119043,95956,1577,94379,43766,34181,10219,3025,3188
+Kurunegala,Kurunegala Postal Votes,Postal Votes,Postal-Votes-Knegala,76977,76360,1777,74583,47126,13081,11998,1384,994
+Kurunegala,Wariyapola,Polling Division,Wariyapola,80312,65308,1152,64156,32527,20648,7591,1745,1645
+Anuradhapura,Kalawewa,Polling Division,Kalawewa,132651,107494,1722,105772,52380,31603,16136,2390,3263
+Anuradhapura,Mihintale,Polling Division,Mihintale,70291,56537,916,55621,26034,18836,7888,1071,1792
+Anuradhapura,Medawachchiya,Polling Division,Medawachchiya,90179,75044,952,74092,30118,30877,7672,2867,2558
+Puttalam,Wennappuwa,Polling Division,Wennappuwa,116651,77138,1245,75893,40414,20384,10480,2443,2172
+Anuradhapura,Horowupotana,Polling Division,Horowupotana,86717,71635,989,70646,28580,30838,7395,1631,2202
+Anuradhapura,Kekirawa,Polling Division,Kekirawa,89380,71496,1265,70231,31632,24241,10263,1659,2436
+Anuradhapura,Anuradhapura West,Polling Division,Anuradhapura-West,111756,90736,1493,89243,39348,32058,12231,2776,2830
+Anuradhapura,Anuradhapura East,Polling Division,Anuradhapura-East,105697,86042,1445,84597,45102,22880,12349,1852,2414
+Polonnaruwa,Polonnaruwa,Polling Division,Polonnaruwa,159613,130242,2149,128093,56432,47953,17072,2147,4489
+Polonnaruwa,Minneriya,Polling Division,Minneriya,89051,71894,1328,70566,34088,22991,9177,1635,2675
+Polonnaruwa,Medirigiriya,Polling Division,Medirigiriya,82780,67044,1113,65931,28592,25666,7897,1624,2152
+Polonnaruwa,Polonnaruwa Postal Votes,Postal Votes,Postal-Votes-Pnaruwa,19858,19583,372,19211,11768,4120,2762,188,373
+Anuradhapura,Anuradhapura Postal Votes,Postal Votes,Postal-Votes-Apura,55191,54484,1000,53484,32750,10956,8218,783,777
+Badulla,Badulla,Polling Division,Badulla,57589,46731,1307,45424,17983,14309,10729,806,1597
+Badulla,Bandarawela,Polling Division,Bandarawela,89166,72636,1969,70667,25962,23481,17248,1282,2694
+Badulla,Hali-Ela,Polling Division,Hali_Ela,74382,60658,1970,58688,18275,22562,14033,1076,2742
+Badulla,Haputale,Polling Division,Haputale,70174,56340,1842,54498,14533,23993,12455,1061,2456
+Monaragala,Bibile,Polling Division,Bibile,88625,74638,1402,73236,28639,29952,9461,2432,2752
+Badulla,Wiyaluwa,Polling Division,Wiyaluwa,54273,44493,1312,43181,12969,16866,9335,1565,2446
+Badulla,Badulla Postal Votes,Postal Votes,Postal-Votes-Badulla,42061,41271,783,40488,23629,7757,7967,598,537
+Badulla,Passara,Polling Division,Passara,67051,53432,1831,51601,10093,23031,14288,1183,3006
+Badulla,Uva-Paranagama,Polling Division,Uva-Paranagama,64840,53903,1300,52603,18208,22072,8527,1778,2018
+Badulla,Welimada,Polling Division,Welimada,80452,66180,1646,64534,24434,27039,9274,1629,2158
+Badulla,Mahiyangane,Polling Division,Mahiyangane,105784,88799,1559,87240,31197,38564,11282,2891,3306
+Monaragala,Moneragala,Polling Division,Moneragala,117333,98915,2124,96791,36736,42111,9625,4264,4055
+Ratnapura,Balangoda,Polling Division,Balangoda,117507,95941,2080,93861,36999,36834,14265,2492,3271
+Monaragala,Monaragala Postal Votes,Postal Votes,Postal-Votes-Mgala,24797,24544,555,23989,14050,5733,3401,470,335
+Monaragala,Wellawaya,Polling Division,Wellawaya,168411,143656,2590,141066,60844,56442,13241,5666,4873
+Ratnapura,Kalawana,Polling Division,Kalawana,69438,57179,1201,55978,19850,19683,11972,1985,2488
+Ratnapura,Eheliyagoda,Polling Division,Eheliyagoda,103290,83085,1559,81526,34829,24209,17477,1814,3197
+Ratnapura,Nivitigala,Polling Division,Nivitigala,106254,87191,1981,85210,27501,30363,21556,2573,3217
+Ratnapura,Kolonna,Polling Division,Kolonna,156099,127076,2195,124881,55788,45074,15238,4301,4480
+Ratnapura,Pelmadulla,Polling Division,Pelmadulla,94099,76059,1585,74474,25573,27599,16826,1706,2770
+Ratnapura,Ratnapura Postal Votes,Postal Votes,Postal-Votes-Rpura,32530,32179,640,31539,19185,4675,6641,500,538
+Ratnapura,Rakwana,Polling Division,Rakwana,112997,91076,1857,89219,30908,37151,15474,2526,3160
+Ratnapura,Ratnapura,Polling Division,Ratnapura,131522,107184,1972,105212,41075,32133,25589,2678,3737
+Kegalle,Galigamuwa,Polling Division,Galigamuwa,67289,54894,1106,53788,23348,17713,9974,1036,1717
+Kegalle,Aranayake,Polling Division,Aranayake,52352,42586,942,41644,16853,15165,7465,689,1472
+Kegalle,Deraniyagala,Polling Division,Deraniyagala,71872,57927,1272,56655,19084,21939,11608,1383,2641
+Kegalle,Dedigama,Polling Division,Dedigama,89241,73114,1401,71713,33226,21854,12842,1704,2087
+Kegalle,Mawanella,Polling Division,Mawanella,97200,77113,1416,75697,33447,27161,11610,1418,2061
+Kegalle,Kegalle Postal Votes,Postal Votes,Postal-Votes-Kegalle,35103,34798,894,33904,20062,5604,7229,482,527
+Kegalle,Yatiyantota,Polling Division,Yatiyantota,77885,63216,1333,61883,19482,23891,14893,1335,2282
+Kegalle,Kegalle,Polling Division,Kegalle,72552,58887,1125,57762,28994,14755,11067,1176,1770
+Kegalle,Ruwanwella,Polling Division,Ruwanwella,78725,64051,1270,62781,26671,22000,10448,1413,2249
+Kegalle,Rambukkana,Polling Division,Rambukkana,67403,54971,1119,53852,26012,15848,9374,1086,1532

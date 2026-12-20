@@ -11,7 +11,7 @@ foundation model**. Built for the *Applied AI Deployment* continuous assessment
 
 | LMS portal | Submit | Contents |
 |---|---|---|
-| **1 · Source Code Repository** | link to this repository | code, pipeline + CI/CD config, IaC, synthetic data, architecture diagram, setup guide, attribution, evidence links |
+| **1 · Source Code Repository** | link to this repository | code, pipeline + CI/CD config, IaC, real 2024 results + synthetic test data, architecture diagram, setup guide, attribution, evidence links |
 | **2 · Technical Note** | [`deliverables/Technical_Decision_Note.pdf`](deliverables/Technical_Decision_Note.pdf) (1 page) | source: [`Technical_Decision_Note.md`](deliverables/Technical_Decision_Note.md), rebuild with `python deliverables/export_technical_note_pdf.py` |
 | **3 · Demonstration** | video link + [`deliverables/Demo_Submission_Evidence.md`](deliverables/Demo_Submission_Evidence.md) | recording script: [`deliverables/DEMO_SCRIPT_5MIN.md`](deliverables/DEMO_SCRIPT_5MIN.md) |
 
@@ -155,9 +155,10 @@ python scripts/generate_broadcast_video.py --limit 15   # output/election_2024_c
 python scripts/generate_broadcast_video.py              # output/election_2024_cnn_broadcast.mp4 (182 results)
 ```
 
-To use an official results CSV instead of the calibrated synthetic counts:
-`python scripts/prepare_full_dataset.py --source path/to/results.csv` (required columns are listed
-in the script; it validates 182 rows, 22 districts and the per-district counts).
+`prepare_full_dataset.py` builds the sequence from the real 2024 results in
+`data/raw/adaderana_presidential_2024_divisions.csv`. Use `--source other.csv` for another
+approved CSV, or `--synthetic` for the offline generator. It validates 182 rows, 22 districts
+and the per-district result counts.
 
 ## AWS runbook (end to end)
 
@@ -267,10 +268,16 @@ reviewed by the author.
 
 ## Data and privacy
 
-- `data/election_sequence.csv`: real district and polling-division structure; vote counts are
-  **synthetic, calibrated** to approximate public district-level 2024 patterns (national shares
-  within a few points of the official result). They are not official results. Use `--source` to
-  ingest the Election Commission figures.
+- **Vote counts are the real final results** of the 2024 Presidential Election for all 160
+  polling divisions and 22 postal results, as published by
+  [Ada Derana](https://election.adaderana.lk/presidential-election-2024/) (raw file:
+  `data/raw/adaderana_presidential_2024_divisions.csv`, collected 2026-12-20). National totals
+  match the official result exactly: AKD 5,634,915 (42.31%), Sajith 4,363,035 (32.76%),
+  Ranil 2,299,767 (17.27%), Namal 342,781 (2.57%). "Others" = valid votes minus the top four.
+- **Release order is partly simulated.** The site does not publish the full announcement
+  sequence: the final 13 announcements (ending with Teldeniya) are real, #1 Ratnapura postal and
+  #6 Haputale are demo anchors, and the rest is a reproducible simulated order. Announcement
+  times are simulated too.
 - Every observer note contains **fabricated** names, NIC numbers, phone numbers and e-mails. No
   real personal data is used.
 - No credentials are committed: `.env` is git-ignored, GitHub uses OIDC, the dispatch token lives

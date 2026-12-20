@@ -99,8 +99,8 @@ def test_schema_rejects_extra_fields_and_long_text():
 
 def test_grounding_catches_wrong_numbers(ctx):
     facts, _, _ = ctx
-    b = AnchorBriefing(headline="Premadasa leads in Haputale", anchor_script=" ".join(["calm"] * 25),
-                       leading_candidate="Sajith Premadasa", leader_vote_share_pct=55.0,
+    b = AnchorBriefing(headline="Rajapaksa leads in Haputale", anchor_script=" ".join(["calm"] * 25),
+                       leading_candidate="Namal Rajapaksa", leader_vote_share_pct=55.0,
                        race_classification="High-Margin Stronghold", key_takeaway="Invented numbers here.",
                        confidence="high")
     report = check_briefing(b, facts, "Tight Contest / Swing Division")

@@ -1,9 +1,10 @@
 """Static reference data for the 2024 Sri Lankan Presidential Election desk.
 
 The district list, polling-division names and the 22 + 160 = 182 result
-structure follow the Election Commission of Sri Lanka layout.  Registered voter
-counts and district vote shares are *approximate calibration values* used by the
-fallback generator only; they are not official results.
+structure follow the Election Commission of Sri Lanka layout (names as published by
+Ada Derana's 2024 results site). Registered-voter totals are the 2024 electors per
+district (divisions + postal). The `shares` values are approximate calibration values
+used only by the offline synthetic generator (`--synthetic`).
 """
 
 from __future__ import annotations
@@ -41,62 +42,63 @@ VOTE_COLUMNS = ["akd_votes", "sajith_votes", "ranil_votes", "namal_votes", "othe
 # district -> (approx registered voters, [akd, sajith, ranil, namal, others] share, polling divisions)
 DISTRICTS: dict[str, dict] = {
     "Colombo": {"registered": 1_765_351, "shares": [0.47, 0.27, 0.20, 0.02, 0.04], "divisions": [
-        "Colombo North", "Colombo Central", "Borella", "Colombo East", "Colombo West", "Dehiwala",
-        "Ratmalana", "Kolonnawa", "Kotte", "Kaduwela", "Avissawella", "Homagama", "Maharagama",
-        "Kesbewa", "Moratuwa"]},
+        "Avissawella", "Dehiwala", "Homagama", "Colombo Central", "Colombo East", "Colombo West",
+        "Colombo North", "Borella", "Kaduwela", "Kotte", "Kolonnawa", "Ratmalana", "Moratuwa",
+        "Kesbewa", "Maharagama"]},
     "Gampaha": {"registered": 1_881_129, "shares": [0.51, 0.24, 0.19, 0.02, 0.04], "divisions": [
-        "Wattala", "Negombo", "Katana", "Divulapitiya", "Mirigama", "Minuwangoda", "Attanagalla",
-        "Gampaha", "Ja-Ela", "Mahara", "Dompe", "Biyagama", "Kelaniya"]},
+        "Attanagalla", "Biyagama", "Katana", "Kelaniya", "Divulapitiya", "Ja-Ela", "Gampaha",
+        "Dompe", "Minuwangoda", "Wattala", "Mahara", "Mirigama", "Negombo"]},
     "Kalutara": {"registered": 1_024_244, "shares": [0.50, 0.26, 0.18, 0.02, 0.04], "divisions": [
-        "Panadura", "Bandaragama", "Horana", "Bulathsinhala", "Mathugama", "Kalutara", "Beruwala",
-        "Agalawatta"]},
+        "Agalawatta", "Bandaragama", "Horana", "Bulathsinhala", "Kalutara", "Beruwala", "Panadura",
+        "Matugama"]},
     "Kandy": {"registered": 1_191_399, "shares": [0.38, 0.33, 0.22, 0.02, 0.05], "divisions": [
-        "Galagedara", "Harispattuwa", "Pathadumbara", "Uda Dumbara", "Teldeniya", "Kundasale",
-        "Hewaheta", "Senkadagala", "Mahanuwara", "Yatinuwara", "Udunuwara", "Gampola", "Nawalapitiya"]},
+        "Galagedara", "Nawalapitiya", "Harispattuwa", "Gampola", "Patha Dumbara", "Kundasale",
+        "Hewaheta", "Mahanuwara", "Uda Dumbara", "Teldeniya", "Udunuwara", "Yatinuwara",
+        "Senkadagala"]},
     "Matale": {"registered": 429_991, "shares": [0.44, 0.31, 0.18, 0.03, 0.04], "divisions": [
         "Dambulla", "Laggala", "Matale", "Rattota"]},
     "Nuwara Eliya": {"registered": 605_292, "shares": [0.21, 0.43, 0.29, 0.02, 0.05], "divisions": [
-        "Nuwara Eliya-Maskeliya", "Kotmale", "Hanguranketha", "Walapane"]},
+        "Walapane", "Hanguranketha", "Nuwara Eliya-Maskeliya", "Kotmale"]},
     "Galle": {"registered": 903_163, "shares": [0.50, 0.26, 0.17, 0.03, 0.04], "divisions": [
-        "Balapitiya", "Ambalangoda", "Karandeniya", "Bentara-Elpitiya", "Hiniduma", "Baddegama",
-        "Ratgama", "Galle", "Akmeemana", "Habaraduwa"]},
+        "Akmeemana", "Galle", "Hiniduma", "Habaraduwa", "Karandeniya", "Baddegama",
+        "Bentara-Elpitiya", "Balapitiya", "Ambalangoda", "Ratgama"]},
     "Matara": {"registered": 686_175, "shares": [0.52, 0.24, 0.16, 0.04, 0.04], "divisions": [
-        "Deniyaya", "Hakmana", "Akuressa", "Kamburupitiya", "Devinuwara", "Matara", "Weligama"]},
+        "Devinuwara", "Akuressa", "Deniyaya", "Kamburupitiya", "Hakmana", "Matara", "Weligama"]},
     "Hambantota": {"registered": 520_940, "shares": [0.51, 0.24, 0.12, 0.08, 0.05], "divisions": [
-        "Mulkirigala", "Beliatta", "Tangalle", "Tissamaharama"]},
+        "Beliatta", "Mulkirigala", "Tissamaharama", "Tangalle"]},
     "Jaffna": {"registered": 593_187, "shares": [0.07, 0.28, 0.20, 0.01, 0.44], "divisions": [
-        "Kayts", "Vaddukoddai", "Kankesanthurai", "Manipay", "Kopay", "Udupiddy", "Point Pedro",
-        "Chavakachcheri", "Nallur", "Jaffna", "Kilinochchi"]},
+        "Chavakachcheri", "Kopay", "Manipay", "Kankesanturai", "Kilinochchi", "Nallur", "Jaffna",
+        "Point Pedro", "Kayts", "Udupiddy", "Vaddukkoddai"]},
     "Vanni": {"registered": 306_081, "shares": [0.10, 0.47, 0.24, 0.01, 0.18], "divisions": [
-        "Mannar", "Vavuniya", "Mullaitivu"]},
+        "Mannar", "Mullaitivu", "Vavuniya"]},
     "Batticaloa": {"registered": 449_686, "shares": [0.06, 0.50, 0.22, 0.01, 0.21], "divisions": [
-        "Kalkudah", "Batticaloa", "Paddiruppu"]},
+        "Batticaloa", "Kalkudah", "Padiruppu"]},
     "Digamadulla": {"registered": 555_432, "shares": [0.28, 0.44, 0.19, 0.02, 0.07], "divisions": [
-        "Ampara", "Sammanthurai", "Kalmunai", "Pothuvil"]},
+        "Potuvil", "Kalmunai", "Ampara", "Sammanturai"]},
     "Trincomalee": {"registered": 315_925, "shares": [0.20, 0.49, 0.18, 0.02, 0.11], "divisions": [
-        "Seruwila", "Trincomalee", "Muttur"]},
+        "Trincomalee", "Seruwila", "Mutur"]},
     "Kurunegala": {"registered": 1_417_226, "shares": [0.47, 0.30, 0.16, 0.03, 0.04], "divisions": [
-        "Galgamuwa", "Nikaweratiya", "Yapahuwa", "Hiriyala", "Wariyapola", "Panduwasnuwara",
-        "Bingiriya", "Katugampola", "Kuliyapitiya", "Dambadeniya", "Polgahawela", "Kurunegala",
-        "Mawathagama", "Dodangaslanda"]},
+        "Dambadeniya", "Galgamuwa", "Bingiriya", "Dodangaslanda", "Kuliyapitiya", "Kurunegala",
+        "Katugampola", "Mawathagama", "Polgahawela", "Panduwasnuwara", "Nikaweratiya", "Hiriyala",
+        "Yapahuwa", "Wariyapola"]},
     "Puttalam": {"registered": 663_673, "shares": [0.41, 0.34, 0.18, 0.02, 0.05], "divisions": [
-        "Puttalam", "Anamaduwa", "Chilaw", "Nattandiya", "Wennappuwa"]},
+        "Nattandiya", "Anamaduwa", "Puttalam", "Chillaw", "Wennappuwa"]},
     "Anuradhapura": {"registered": 741_862, "shares": [0.52, 0.31, 0.11, 0.02, 0.04], "divisions": [
-        "Medawachchiya", "Horowpothana", "Anuradhapura East", "Anuradhapura West", "Kalawewa",
-        "Mihintale", "Kekirawa"]},
+        "Kalawewa", "Mihintale", "Medawachchiya", "Horowupotana", "Kekirawa", "Anuradhapura West",
+        "Anuradhapura East"]},
     "Polonnaruwa": {"registered": 351_302, "shares": [0.50, 0.31, 0.12, 0.03, 0.04], "divisions": [
-        "Minneriya", "Medirigiriya", "Polonnaruwa"]},
+        "Polonnaruwa", "Minneriya", "Medirigiriya"]},
     "Badulla": {"registered": 705_772, "shares": [0.38, 0.35, 0.20, 0.03, 0.04], "divisions": [
-        "Mahiyanganaya", "Wiyaluwa", "Passara", "Badulla", "Hali-Ela", "Uva-Paranagama", "Welimada",
-        "Bandarawela", "Haputale"]},
+        "Badulla", "Bandarawela", "Hali-Ela", "Haputale", "Wiyaluwa", "Passara", "Uva-Paranagama",
+        "Welimada", "Mahiyangane"]},
     "Monaragala": {"registered": 399_166, "shares": [0.47, 0.33, 0.13, 0.03, 0.04], "divisions": [
         "Bibile", "Moneragala", "Wellawaya"]},
     "Ratnapura": {"registered": 923_736, "shares": [0.45, 0.33, 0.16, 0.03, 0.03], "divisions": [
-        "Eheliyagoda", "Ratnapura", "Pelmadulla", "Balangoda", "Rakwana", "Nivithigala", "Kalawana",
-        "Kolonna"]},
+        "Balangoda", "Kalawana", "Eheliyagoda", "Nivitigala", "Kolonna", "Pelmadulla", "Rakwana",
+        "Ratnapura"]},
     "Kegalle": {"registered": 709_622, "shares": [0.45, 0.32, 0.18, 0.02, 0.03], "divisions": [
-        "Dedigama", "Galigamuwa", "Kegalle", "Rambukkana", "Mawanella", "Aranayaka", "Yatiyanthota",
-        "Ruwanwella", "Deraniyagala"]},
+        "Galigamuwa", "Aranayake", "Deraniyagala", "Dedigama", "Mawanella", "Yatiyantota",
+        "Kegalle", "Ruwanwella", "Rambukkana"]},
 }
 
 TOTAL_RESULTS = 182
