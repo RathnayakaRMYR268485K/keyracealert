@@ -23,8 +23,8 @@ def _reset():
 @pytest.fixture
 def ctx():
     df = dl.load_sequence()
-    row = df.iloc[5]
-    return dl.row_facts(row), dl.national_summary(dl.national_tally(df, 5)), row.synthetic_observer_note
+    row = df.iloc[21]  # Matara Polling Division
+    return dl.row_facts(row), dl.national_summary(dl.national_tally(df, 21)), row.synthetic_observer_note
 
 
 def mock_settings():

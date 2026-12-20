@@ -17,10 +17,9 @@ Modes:
 
        python scripts/prepare_full_dataset.py --synthetic
 
-Release order: the source does not publish the full announcement sequence. The last 13
-announcements are taken from the site's "Latest released results" panel (real); #1
-(Ratnapura postal) and #6 (Haputale) are demo anchors; the rest follow a reproducible
-simulated sequence (postal results mostly early). See assign_release_order().
+Release order: the chronological 2024 announcement sequence in data/raw/release_order_2024.txt
+(#1 Ratnapura postal ... #182 Moneragala), matched to the result rows by assign_release_order().
+Announcement times are simulated; the order is real.
 
 Either way, every row gets a `synthetic_observer_note` containing FABRICATED
 Sri Lankan PII (NIC numbers, mobile numbers, names, e-mail) so the PII masking
@@ -30,7 +29,9 @@ layer can be demonstrated. No real person's data is used.
 from __future__ import annotations
 
 import argparse
+import difflib
 import random
+import re
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -157,41 +158,46 @@ def generate_fallback(seed: int = SEED) -> pd.DataFrame:
     return assign_release_order(df, rng)
 
 
-# Final 13 announcements, oldest -> newest, from the "Latest released results" panel on
-# election.adaderana.lk (the panel lists newest first: Teldeniya was the last result).
-REAL_FINAL_RELEASES = [
-    ("Kalutara", "Beruwala"), ("Gampaha", "Negombo"), ("Gampaha", "Divulapitiya"),
-    ("Kalutara", "Bulathsinhala"), ("Gampaha", "Dompe"), ("Kalutara", "Agalawatta"),
-    ("Gampaha", "Ja-Ela"), ("Gampaha", "Wattala"), ("Gampaha", "Mahara"),
-    ("Kalutara", "Kalutara"), ("Gampaha", "Katana"), ("Gampaha", "Gampaha"), ("Kandy", "Teldeniya"),
-]
+RELEASE_ORDER_FILE = ROOT / "data" / "raw" / "release_order_2024.txt"
+# spellings in the release list -> division names in the results file
+DIVISION_ALIASES = {("Kandy", "Kandy"): "Mahanuwara"}
 
 
-def assign_release_order(df: pd.DataFrame, rng: random.Random) -> pd.DataFrame:
-    """Release sequence: postal results mostly early, divisions through the night.
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z]", "", str(text).lower())
 
-    Pinned demo anchors: #1 Ratnapura Postal Votes, #6 Haputale (Badulla).
-    When present, the real final 13 announcements (REAL_FINAL_RELEASES) close the night.
+
+def assign_release_order(df: pd.DataFrame, rng: random.Random | None = None) -> pd.DataFrame:
+    """Order the 182 rows by the real 2024 announcement sequence in data/raw/release_order_2024.txt.
+
+    Each line is "District - Division" (or "District - Postal Votes"). Rows are matched on the
+    district, then the division name: exact (case/punctuation-insensitive), then an alias, then
+    the closest spelling (difflib, e.g. "Haputhale" -> "Haputale"). Lines with no matching row are
+    skipped and any row the list does not name is placed immediately after, in its current order,
+    so there are always exactly 182 rows numbered 1..182. Vote counts are never touched.
     """
-    df = df.copy()
-    key = list(zip(df["district"], df["division"]))
-    tail = [key.index(k) for k in REAL_FINAL_RELEASES if k in key]
-    tail_idx = [df.index[i] for i in tail] if len(tail) == len(REAL_FINAL_RELEASES) else []
-    df["_t"] = [rng.uniform(0, 0.45) if t == "Postal Votes" else rng.uniform(0.08, 1.0)
-                for t in df["result_type"]]
-    order = df.sort_values("_t").index.tolist()
-
-    first = df.index[(df["division"] == "Ratnapura Postal Votes")][0]
-    sixth = df.index[(df["division"] == "Haputale")][0]
-    order = [i for i in order if i not in (first, sixth)]
-    # keep the Badulla portal at 1/10 when Haputale lands at #6
-    early = [i for i in order[:4] if df.at[i, "district"] == "Badulla"]
-    for i in early:
-        order.remove(i)
-        order.insert(10, i)
-    order = [i for i in order if i not in tail_idx]
-    order = [first] + order[:4] + [sixth] + order[4:] + tail_idx
-    df = df.loc[order].drop(columns="_t").reset_index(drop=True)
+    df = df.copy().reset_index(drop=True)
+    keys = {i: (r.district, "Postal Votes" if r.result_type == "Postal Votes" else r.division) for i, r in df.iterrows()}
+    order, unmatched_lines = [], []
+    for line in RELEASE_ORDER_FILE.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        district, division = (part.strip() for part in line.split(" - ", 1))
+        division = DIVISION_ALIASES.get((district, division), division)
+        free = [i for i, k in keys.items() if _norm(k[0]) == _norm(district) and i not in order]
+        hit = [i for i in free if _norm(keys[i][1]) == _norm(division)]
+        if not hit:
+            close = difflib.get_close_matches(_norm(division), [_norm(keys[i][1]) for i in free], n=1, cutoff=0.6)
+            hit = [i for i in free if close and _norm(keys[i][1]) == close[0]]
+        if hit:
+            order.append(hit[0])
+        else:
+            unmatched_lines.append(line.strip())
+    rest = [i for i in df.index if i not in order]
+    if unmatched_lines or rest:
+        print(f"release order: {len(unmatched_lines)} list entries without a row {unmatched_lines}; "
+              f"{len(rest)} rows placed after them {[keys[i] for i in rest]}")
+    df = df.loc[order + rest].reset_index(drop=True)
     df["release_order"] = range(1, len(df) + 1)
     return df
 
@@ -212,11 +218,7 @@ def ingest(source: Path) -> pd.DataFrame:
         df["total_polled"] = df[VOTE_COLUMNS].sum(axis=1) + df["rejected_votes"]
     df["data_source"] = ("adaderana.lk 2024 final results" if source.resolve() == REAL_SOURCE.resolve()
                          else f"ingested:{source.name}")
-    if "release_order" in df.columns:
-        df = df.sort_values("release_order").reset_index(drop=True)
-        df["release_order"] = range(1, len(df) + 1)
-    else:
-        df = assign_release_order(df, random.Random(SEED))
+    df = assign_release_order(df)
     return df
 
 
@@ -268,7 +270,7 @@ def main(argv: list[str] | None = None) -> None:
     print(f"Wrote {len(df)} results across {df['district'].nunique()} districts -> {args.output}")
     print("National valid-vote shares: " + ", ".join(
         f"{c.replace('_votes', '')}={100 * v / totals.sum():.2f}%" for c, v in totals.items()))
-    print("#1:", df.loc[0, "display_name"], "| #6:", df.loc[5, "display_name"])
+    print("#1:", df.loc[0, "display_name"], "| #182:", df.loc[len(df) - 1, "display_name"])
 
 
 if __name__ == "__main__":

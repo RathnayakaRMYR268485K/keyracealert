@@ -25,7 +25,7 @@ On every result arrival (button, *Jump to Result #*, or *Auto-Play*):
    ranked as white rows with vote count, lead ("X AHEAD") and a coloured % box (AKD red, Sajith yellow,
    Ranil orange, Namal pink, Others ash grey) on a grey board.
 2. **National counter** `X / 182 Results Reported` with cumulative totals and percentages.
-3. **District Portal** for the result's district (`1 / 10` Badulla, `3 / 16` Colombo...), plus a grid
+3. **District Portal** for the result's district (`2 / 8` Matara, `3 / 16` Colombo...), plus a grid
    and selector for all 22 portals.
 4. **AI layer**
    - **SageMaker race classifier** (authenticated request): *High-Margin Stronghold* vs
@@ -291,10 +291,15 @@ reviewed by the author.
   `data/raw/adaderana_presidential_2024_divisions.csv`, collected 2026-12-20). National totals
   match the official result exactly: AKD 5,634,915 (42.31%), Sajith 4,363,035 (32.76%),
   Ranil 2,299,767 (17.27%), Namal 342,781 (2.57%). "Others" = valid votes minus the top four.
-- **Release order is partly simulated.** The site does not publish the full announcement
-  sequence: the final 13 announcements (ending with Teldeniya) are real, #1 Ratnapura postal and
-  #6 Haputale are demo anchors, and the rest is a reproducible simulated order. Announcement
-  times are simulated too.
+- **Release order is the real 2024 announcement sequence** from
+  [`data/raw/release_order_2024.txt`](data/raw/release_order_2024.txt): #1 Ratnapura postal,
+  #2 Hambantota postal, #3 Monaragala postal ... the 20 early postal results, then the divisions
+  from #21 Nallur in the order they were announced. `prepare_full_dataset.py` matches each line
+  to a result row (spelling differences such as *Haputhale* / *Haputale* are matched fuzzily,
+  *Kandy - Kandy* = *Mahanuwara*). Three lines in the list (Pannala, Mahawewa, Rambewa) are not
+  polling divisions in the results file, so the three rows the list does not name (Rakwana,
+  Aranayake, Kegalle) are placed right after it as #180-#182. Vote counts are unchanged; only
+  the announcement times are simulated.
 - Every observer note contains **fabricated** names, NIC numbers, phone numbers and e-mails. No
   real personal data is used.
 - No credentials are committed: `.env` is git-ignored, GitHub uses OIDC, the dispatch token lives

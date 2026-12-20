@@ -1,0 +1,182 @@
+Ratnapura - Postal Votes
+Hambantota - Postal Votes
+Monaragala - Postal Votes
+Galle - Postal Votes
+Vanni - Postal Votes
+Matale - Postal Votes
+Colombo - Postal Votes
+Matara - Postal Votes
+Nuwara Eliya - Postal Votes
+Kandy - Postal Votes
+Gampaha - Postal Votes
+Batticaloa - Postal Votes
+Kegalle - Postal Votes
+Digamadulla - Postal Votes
+Kurunegala - Postal Votes
+Jaffna - Postal Votes
+Badulla - Postal Votes
+Puttalam - Postal Votes
+Polonnaruwa - Postal Votes
+Kalutara - Postal Votes
+Jaffna - Nallur
+Matara - Matara
+Galle - Ambalangoda
+Jaffna - Jaffna
+Galle - Balapitiya
+Badulla - Badulla
+Matara - Weligama
+Hambantota - Beliatta
+Kandy - Galagedara
+Hambantota - Mulkirigala
+Kandy - Kandy
+Galle - Ratgama
+Hambantota - Tangalle
+Vanni - Mullaitivu
+Anuradhapura - Medawachchiya
+Galle - Bentara-Elpitiya
+Jaffna - Kilinochchi
+Matara - Kamburupitiya
+Polonnaruwa - Minneriya
+Jaffna - Chavakachcheri
+Galle - Karandeniya
+Jaffna - Kankesanthurai
+Kandy - Kundasale
+Matara - Devinuwara
+Galle - Hiniduma
+Galle - Akmeemana
+Kurunegala - Polgahawela
+Vanni - Mannar
+Kandy - Senkadagala
+Matara - Akuressa
+Galle - Habaraduwa
+Polonnaruwa - Medirigiriya
+Trincomalee - Trincomalee
+Trincomalee - Seruvila
+Jaffna - Kayts
+Anuradhapura - Mihintale
+Vanni - Vavuniya
+Kandy - Pathadumbara
+Galle - Galle
+Anuradhapura - Anuradhapura East
+Anuradhapura - Anuradhapura West
+Kandy - Ududumbara
+Jaffna - Vaddukoddai
+Jaffna - Manipay
+Kandy - Gampola
+Jaffna - Uduppiddy
+Jaffna - Kopay
+Ratnapura - Pelmadulla
+Digamadulla - Kalmunai
+Ratnapura - Eheliyagoda
+Digamadulla - Samanthurai
+Colombo - Borella
+Kandy - Nawalapitiya
+Hambantota - Tissamaharama
+Ratnapura - Ratnapura
+Polonnaruwa - Polonnaruwa
+Ratnapura - Balangoda
+Anuradhapura - Horowpothana
+Ratnapura - Kalawana
+Batticaloa - Batticaloa
+Batticaloa - Kalkudah
+Digamadulla - Ampara
+Kurunegala - Wariyapola
+Colombo - Colombo East
+Colombo - Colombo West
+Kurunegala - Kurunegala
+Colombo - Colombo Central
+Colombo - Colombo North
+Trincomalee - Muttur
+Kandy - Udunuwara
+Colombo - Ratmalana
+Colombo - Kolonnawa
+Colombo - Dehiwala
+Kandy - Yatinuwara
+Digamadulla - Pottuvil
+Kandy - Hewaheta
+Nuwara Eliya - Walapane
+Monaragala - Bibile
+Ratnapura - Nivithigala
+Ratnapura - Kolonna
+Anuradhapura - Kalawewa
+Kegalle - Yatiyanthota
+Matale - Laggala
+Monaragala - Wellawaya
+Nuwara Eliya - Kotmale
+Kegalle - Galigamuwa
+Matale - Matale
+Colombo - Kotte
+Matara - Deniyaya
+Colombo - Homagama
+Colombo - Kaduwela
+Kegalle - Deraniyagala
+Kegalle - Dedigama
+Kurunegala - Dodangaslanda
+Colombo - Kesbewa
+Kegalle - Mawanella
+Puttalam - Nattandiya
+Matale - Rattota
+Batticaloa - Paddiruppu
+Matara - Hakmana
+Nuwara Eliya - Hanguranketha
+Badulla - Mahiyanganaya
+Puttalam - Chilaw
+Kegalle - Rambukkana
+Nuwara Eliya - Nuwara Eliya-Maskeliya
+Puttalam - Anamaduwa
+Puttalam - Wennappuwa
+Puttalam - Puttalam
+Colombo - Maharagama
+Badulla - Welimada
+Kurunegala - Kuliyapitiya
+Badulla - Passara
+Kurunegala - Dambadeniya
+Badulla - Hali-Ela
+Kurunegala - Mawathagama
+Kalutara - Panadura
+Kalutara - Horana
+Matale - Dambulla
+Badulla - Uva-Paranagama
+Kalutara - Beruwala
+Gampaha - Divulapitiya
+Gampaha - Ja-Ela
+Gampaha - Katana
+Gampaha - Wattala
+Gampaha - Negombo
+Gampaha - Dompe
+Badulla - Haputhale
+Gampaha - Mahara
+Kalutara - Agalawatta
+Kalutara - Bulathsinhala
+Kalutara - Kalutara
+Colombo - Avissawella
+Gampaha - Gampaha
+Gampaha - Minuwangoda
+Gampaha - Attanagalla
+Kurunegala - Bingiriya
+Kurunegala - Galgamuwa
+Kurunegala - Nikaweratiya
+Kurunegala - Panduwasnuwara
+Kalutara - Matugama
+Kegalle - Ruwanwella
+Kurunegala - Yapahuwa
+Gampaha - Mirigama
+Kurunegala - Katugampola
+Kurunegala - Hiriyala
+Badulla - Viyaluwa
+Badulla - Bandarawela
+Anuradhapura - Postal Votes
+Trincomalee - Postal Votes
+Galle - Baddegama
+Jaffna - Point Pedro
+Anuradhapura - Kekirawa
+Kalutara - Bandaragama
+Colombo - Moratuwa
+Kandy - Harispattuwa
+Kandy - Teldeniya
+Gampaha - Biyagama
+Gampaha - Kelaniya
+Kurunegala - Pannala
+Puttalam - Mahawewa
+Anuradhapura - Rambewa
+Monaragala - Monaragala
