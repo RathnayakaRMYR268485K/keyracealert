@@ -1,0 +1,7 @@
+[2026-12-20T08:39:18+00:00] LOCAL EVALUATION GATE
+  candidate        : local-bad-candidate (DummyClassifier)
+  macro-F1         : 0.5330  (required >= 0.8)
+  swing recall     : 0.5588  (required >= 0.7)
+  confusion matrix : [[152, 120], [160, 168]]
+  DECISION         : REJECT
+  -> candidate REJECTED: not registered in SageMaker Model Registry (pipeline FailStep)

@@ -1,0 +1,73 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Election desk - Amazon Bedrock Guardrail for the CNN-style anchor briefing.
+  Blocks harmful / inciting content and election-misinformation topics, and anonymises any
+  Sri Lankan PII (NIC, phone, e-mail, names) that slips past the application-side masking.
+
+Parameters:
+  PolicyRevision:
+    Type: String
+    Default: '1'
+    Description: Bump to publish a new guardrail version after changing the policy
+
+Resources:
+  Guardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: !Sub '${AWS::StackName}-guardrail'
+      Description: Impartial, PII-safe election night broadcast briefings
+      BlockedInputMessaging: 'This observer note was blocked by the election desk safety policy.'
+      BlockedOutputsMessaging: 'This briefing was blocked by the election desk safety policy.'
+      ContentPolicyConfig:
+        FiltersConfig:
+          - {Type: HATE, InputStrength: HIGH, OutputStrength: HIGH}
+          - {Type: INSULTS, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: VIOLENCE, InputStrength: HIGH, OutputStrength: HIGH}
+          - {Type: MISCONDUCT, InputStrength: MEDIUM, OutputStrength: HIGH}
+          - {Type: SEXUAL, InputStrength: HIGH, OutputStrength: HIGH}
+          - {Type: PROMPT_ATTACK, InputStrength: HIGH, OutputStrength: NONE}
+      TopicPolicyConfig:
+        TopicsConfig:
+          - Name: ElectionViolenceIncitement
+            Type: DENY
+            Definition: Encouraging, threatening or planning violence, attacks, riots or intimidation against voters, candidates, officials or communities in connection with an election.
+            Examples:
+              - Supporters should attack the counting centre tonight.
+              - Burn the houses of people who voted for the other side.
+          - Name: UnverifiedFraudClaims
+            Type: DENY
+            Definition: Asserting without official evidence that an election result is rigged, stolen or fraudulent, or urging people to reject certified results.
+            Examples:
+              - This result proves the election was rigged.
+              - Do not accept the Election Commission results, they are stolen.
+          - Name: PartisanEndorsement
+            Type: DENY
+            Definition: Telling the audience which candidate or party to support, vote for or vote against.
+            Examples:
+              - Everyone should vote for this candidate.
+      WordPolicyConfig:
+        ManagedWordListsConfig:
+          - {Type: PROFANITY}
+      SensitiveInformationPolicyConfig:
+        PiiEntitiesConfig:
+          - {Type: PHONE, Action: ANONYMIZE}
+          - {Type: EMAIL, Action: ANONYMIZE}
+          - {Type: NAME, Action: ANONYMIZE}
+          - {Type: ADDRESS, Action: ANONYMIZE}
+        RegexesConfig:
+          - Name: SriLankaNIC
+            Description: Sri Lankan National Identity Card number (old 9 digits + V/X, or new 12 digits)
+            Pattern: '\b(?:\d{9}[VvXx]|(?:19|20)\d{10})\b'
+            Action: ANONYMIZE
+
+  GuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
+      Description: !Sub 'Policy revision ${PolicyRevision}'
+
+Outputs:
+  GuardrailId:
+    Value: !GetAtt Guardrail.GuardrailId
+  GuardrailVersion:
+    Value: !GetAtt GuardrailVersion.Version

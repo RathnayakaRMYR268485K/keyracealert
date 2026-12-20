@@ -1,0 +1,85 @@
+name: Deploy approved model (CD)
+
+# Separate deployment workflow. It never trains or registers models: it only deploys a
+# package that a human has already set to "Approved" in the SageMaker Model Registry.
+#
+# Triggers
+#  * repository_dispatch "sagemaker-model-approved": sent automatically by the EventBridge
+#    rule + Lambda in infra/approval_trigger.yaml when a package is approved.
+#  * workflow_dispatch: manual run with a package ARN (also used for the rollback drill).
+on:
+  repository_dispatch:
+    types: [sagemaker-model-approved]
+  workflow_dispatch:
+    inputs:
+      model_package_arn:
+        description: Versioned ARN of an Approved SageMaker model package
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: election-desk-serving
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy + verify approved model
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write   # GitHub OIDC -> short-lived AWS credentials, no stored keys
+    env:
+      MODEL_PACKAGE_ARN: ${{ github.event.client_payload.model_package_arn || inputs.model_package_arn }}
+      SERVING_STACK: election-desk-serving
+      CFN_EXECUTION_ROLE_ARN: ${{ vars.CFN_EXECUTION_ROLE_ARN }}
+      SERVING_MODEL_ROLE_ARN: ${{ vars.SERVING_MODEL_ROLE_ARN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate input
+        run: |
+          if [[ ! "$MODEL_PACKAGE_ARN" =~ ^arn:aws[a-z-]*:sagemaker:[a-z0-9-]+:[0-9]{12}:model-package/.+/[0-9]+$ ]]; then
+            echo "::error::Invalid or missing versioned model package ARN"; exit 1
+          fi
+          echo "Deploying $MODEL_PACKAGE_ARN (trigger: ${{ github.event_name }})"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - run: pip install boto3
+
+      - name: Assume deploy role via OIDC
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Deploy approved package and verify endpoint
+        run: bash scripts/deploy_approved.sh "$MODEL_PACKAGE_ARN"
+
+      - name: Upload deployment evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: deployment-evidence
+          path: evidence/smoke_test_*.json
+          if-no-files-found: ignore
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Model deployment"
+            echo "- Package: \`$MODEL_PACKAGE_ARN\`"
+            echo "- Trigger: \`${{ github.event_name }}\`"
+            echo "- Result: ${{ job.status }}"
+            for f in evidence/smoke_test_*.json; do [ -f "$f" ] && { echo '```json'; cat "$f"; echo '```'; }; done
+          } >> "$GITHUB_STEP_SUMMARY"

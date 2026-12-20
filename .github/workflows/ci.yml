@@ -1,0 +1,40 @@
+name: CI (tests + local evaluation gate)
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Unit tests (PII masking, schema, guardrails, fallback, auth, pipeline gate)
+        run: pytest -q
+
+      - name: Evaluation gate - good candidate must PASS
+        run: python ml_pipeline/local_eval_test.py
+
+      - name: Evaluation gate - bad candidate must be REJECTED
+        run: |
+          if python ml_pipeline/local_eval_test.py --simulate-bad-model; then
+            echo "::error::Gate accepted a model that should fail"; exit 1
+          fi
+          echo "Gate correctly rejected the bad candidate (exit code 1)."
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: evaluation-gate-evidence
+          path: evidence/local_eval_*

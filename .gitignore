@@ -1,0 +1,14 @@
+# secrets
+.env
+*.pem
+credentials*
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# generated
+artifacts/
+output/
+.DS_Store

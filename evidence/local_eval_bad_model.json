@@ -1,0 +1,54 @@
+{
+  "multiclass_classification_metrics": {
+    "macro_f1": {
+      "value": 0.533,
+      "standard_deviation": "NaN"
+    },
+    "swing_recall": {
+      "value": 0.5588,
+      "standard_deviation": "NaN"
+    },
+    "stronghold_precision": {
+      "value": 0.5833,
+      "standard_deviation": "NaN"
+    },
+    "accuracy": {
+      "value": 0.5333,
+      "standard_deviation": "NaN"
+    },
+    "confusion_matrix": [
+      [
+        152,
+        120
+      ],
+      [
+        160,
+        168
+      ]
+    ]
+  },
+  "release_gate": {
+    "min_macro_f1": 0.8,
+    "min_swing_recall": 0.7,
+    "decision": "REJECT"
+  },
+  "model": {
+    "model_version": "local-bad-candidate",
+    "simulated_bad_model": true,
+    "algorithm": "DummyClassifier",
+    "features": [
+      "turnout_pct",
+      "postal_vote_ratio",
+      "top2_margin_pct",
+      "others_share_pct",
+      "rejected_pct"
+    ],
+    "labels": [
+      "Tight Contest / Swing Division",
+      "High-Margin Stronghold"
+    ],
+    "trained_rows": 1800,
+    "trained_at": "2026-12-20T08:39:18.879706+00:00"
+  },
+  "test_rows": 600
+}

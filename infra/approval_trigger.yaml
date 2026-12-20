@@ -1,0 +1,95 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Election desk - when a model package in the group is set to Approved in the SageMaker Model
+  Registry, EventBridge invokes a Lambda that sends a repository_dispatch event to GitHub,
+  which starts .github/workflows/deploy_model.yml (separate CI/CD deployment workflow).
+
+Parameters:
+  ModelPackageGroupName:
+    Type: String
+    Default: election-desk-race-classifier
+  GitHubRepository:
+    Type: String
+    AllowedPattern: '[A-Za-z0-9-]+/[A-Za-z0-9_.-]+'
+  GitHubTokenSecretName:
+    Type: String
+    Default: election-desk/github-dispatch-token
+    Description: >-
+      Secrets Manager secret (plain string) holding a fine-grained GitHub token limited to this
+      repository with "Contents: read & write" (needed for repository_dispatch). Create it first.
+
+Resources:
+  DispatchRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+      Policies:
+        - PolicyName: ReadDispatchToken
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Sub 'arn:${AWS::Partition}:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${GitHubTokenSecretName}-*'
+
+  DispatchFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 20
+      Role: !GetAtt DispatchRole.Arn
+      Environment:
+        Variables:
+          REPO: !Ref GitHubRepository
+          SECRET_NAME: !Ref GitHubTokenSecretName
+      Code:
+        ZipFile: |
+          import json, os, urllib.request
+          import boto3
+
+          def handler(event, _ctx):
+              detail = event["detail"]
+              if detail.get("ModelApprovalStatus") != "Approved":
+                  return {"skipped": True}
+              token = boto3.client("secretsmanager").get_secret_value(SecretId=os.environ["SECRET_NAME"])["SecretString"]
+              payload = {"event_type": "sagemaker-model-approved",
+                         "client_payload": {"model_package_arn": detail["ModelPackageArn"],
+                                            "model_package_version": detail.get("ModelPackageVersion")}}
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{os.environ['REPO']}/dispatches",
+                  data=json.dumps(payload).encode(), method="POST",
+                  headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                           "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "election-desk-dispatch"})
+              with urllib.request.urlopen(req, timeout=10) as resp:
+                  print(json.dumps({"dispatched": detail["ModelPackageArn"], "status": resp.status}))
+              return {"dispatched": True}
+
+  ApprovalRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: Model package approved -> GitHub deploy workflow
+      EventPattern:
+        source: [aws.sagemaker]
+        detail-type: [SageMaker Model Package State Change]
+        detail:
+          ModelPackageGroupName: [!Ref ModelPackageGroupName]
+          ModelApprovalStatus: [Approved]
+      Targets:
+        - Id: dispatch
+          Arn: !GetAtt DispatchFunction.Arn
+
+  RuleInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref DispatchFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt ApprovalRule.Arn

@@ -1,0 +1,4 @@
+# Only needed on the machine that launches the SageMaker Pipeline (resolves the AWS-managed
+# scikit-learn container image URI). Pinned below v3 because image_uris moved in SDK v3.
+-r requirements.txt
+sagemaker>=2.230,<3

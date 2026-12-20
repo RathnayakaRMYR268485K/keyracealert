@@ -1,0 +1,54 @@
+{
+  "multiclass_classification_metrics": {
+    "macro_f1": {
+      "value": 0.9411,
+      "standard_deviation": "NaN"
+    },
+    "swing_recall": {
+      "value": 0.9301,
+      "standard_deviation": "NaN"
+    },
+    "stronghold_precision": {
+      "value": 0.9426,
+      "standard_deviation": "NaN"
+    },
+    "accuracy": {
+      "value": 0.9417,
+      "standard_deviation": "NaN"
+    },
+    "confusion_matrix": [
+      [
+        253,
+        19
+      ],
+      [
+        16,
+        312
+      ]
+    ]
+  },
+  "release_gate": {
+    "min_macro_f1": 0.8,
+    "min_swing_recall": 0.7,
+    "decision": "PASS"
+  },
+  "model": {
+    "model_version": "local-v1",
+    "simulated_bad_model": false,
+    "algorithm": "RandomForestClassifier",
+    "features": [
+      "turnout_pct",
+      "postal_vote_ratio",
+      "top2_margin_pct",
+      "others_share_pct",
+      "rejected_pct"
+    ],
+    "labels": [
+      "Tight Contest / Swing Division",
+      "High-Margin Stronghold"
+    ],
+    "trained_rows": 1800,
+    "trained_at": "2026-12-20T08:39:17.749794+00:00"
+  },
+  "test_rows": 600
+}
