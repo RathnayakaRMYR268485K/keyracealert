@@ -1,8 +1,8 @@
 """Render the election night as a CNN-style MP4 recap.
 
-Plays data/election_sequence.csv in release_order (1 -> 182): Key Race Alert, Top-4 + Others
-bars for the division, the X / 182 national counter with cumulative bars, the active District
-Portal and the 22-district grid.
+Plays data/election_sequence.csv in release_order (1 -> 182): CNN-style Key Race Alert (ranked
+Top-4 + Others rows for the division), the X / 182 nationwide board, the active District Portal
+and the 22-district grid.
 
     python scripts/generate_broadcast_video.py              # full night, 182 results
     python scripts/generate_broadcast_video.py --limit 15   # fast preview clip

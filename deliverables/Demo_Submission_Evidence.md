@@ -1,7 +1,8 @@
 # Demonstration and supporting evidence
 
-**Recorded demo (≤ 5 min):** `<paste YouTube unlisted / OneDrive link>`
-**Repository:** `<paste GitHub link>` · **Technical note:** [Technical_Decision_Note.pdf](Technical_Decision_Note.pdf)
+**Recorded demo (≤ 5 min):** `<paste YouTube unlisted / OneDrive link>`  
+*Offline walkthrough (local API-key gateway + mock Bedrock, captioned): `election_desk_demo_offline.mp4`. Re-record against AWS for the final submission so authenticated inference hits the deployed endpoint.*
+**Repository:** https://github.com/RathnayakaRMYR268485K/keyracealert · **Technical note:** [Technical_Decision_Note.pdf](Technical_Decision_Note.pdf)
 
 Replace each `<...>` with a link or a screenshot committed under `evidence/` (screenshots: PNG,
 crop to the relevant panel, show account IDs partially masked).
@@ -14,7 +15,7 @@ crop to the relevant panel, show account IDs partially masked).
 | | Pipeline definition in code | [`ml_pipeline/pipeline_definition.py`](../ml_pipeline/pipeline_definition.py), [`scripts/run_sagemaker_pipeline.py`](../scripts/run_sagemaker_pipeline.py) |
 | Evaluation gate + failure test (10) | Local failing run: `python ml_pipeline/local_eval_test.py --simulate-bad-model` → REJECT, exit 1 | [`evidence/local_eval_bad_model.log`](../evidence/local_eval_bad_model.log) |
 | | Local passing run | [`evidence/local_eval_good_model.log`](../evidence/local_eval_good_model.log) |
-| | CI job asserting the bad model is rejected | `<link to ci.yml run>` |
+| | CI job asserting the bad model is rejected (Python 3.12 + 3.14) | [CI run on main](https://github.com/RathnayakaRMYR268485K/keyracealert/actions/runs/50607467961) |
 | | Cloud run with `--simulate-bad-model`: execution *Failed* at `RejectBelowThreshold`, no new package | `evidence/02_pipeline_gate_failed.png` |
 | Registry, versioning, approval (10) | Model Registry list showing versions and statuses (Pending → Approved; rejected bad version) | `evidence/03_registry_versions.png` |
 | | Approved version detail with ModelQuality metrics + approval note | `evidence/04_registry_approved.png` |

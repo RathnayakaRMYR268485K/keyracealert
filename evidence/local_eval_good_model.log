@@ -1,4 +1,4 @@
-[2026-12-20T08:39:17+00:00] LOCAL EVALUATION GATE
+[2026-12-20T09:33:36+00:00] LOCAL EVALUATION GATE
   candidate        : local-v1 (RandomForestClassifier)
   macro-F1         : 0.9411  (required >= 0.8)
   swing recall     : 0.9301  (required >= 0.7)

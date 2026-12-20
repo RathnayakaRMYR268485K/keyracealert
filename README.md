@@ -21,7 +21,9 @@ The one-paragraph proposal is in [`deliverables/Proposal.md`](deliverables/Propo
 
 On every result arrival (button, *Jump to Result #*, or *Auto-Play*):
 
-1. **Key Race Alert** for the division, with Top-4 (`akd`, `sajith`, `ranil`, `namal`) + *Others* bars.
+1. **Key Race Alert** for the division in CNN style: the Top-4 (`akd`, `sajith`, `ranil`, `namal`) + *Others*
+   ranked as white rows with vote count, lead ("X AHEAD") and a coloured % box (AKD red, Sajith yellow,
+   Ranil orange, Namal pink, Others ash grey) on a grey board.
 2. **National counter** `X / 182 Results Reported` with cumulative totals and percentages.
 3. **District Portal** for the result's district (`1 / 10` Badulla, `3 / 16` Colombo...), plus a grid
    and selector for all 22 portals.
