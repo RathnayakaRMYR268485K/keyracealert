@@ -1,6 +1,7 @@
 # 4.5-minute demonstration script (limit: 5:00)
 
 **Before recording (not on camera)**
+
 - Serving stack deployed by `deploy_model.yml` from an **Approved** package; `.env` set to
   `ML_INFERENCE_MODE=apigw`, `SAGEMAKER_API_URL`, `SAGEMAKER_API_KEY`, `USE_MOCK_BEDROCK=false`,
   `BEDROCK_GUARDRAIL_ID/VERSION` (see README §AWS runbook).
