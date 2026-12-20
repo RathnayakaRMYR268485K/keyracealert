@@ -331,7 +331,7 @@ with a2:
               f"{'PASS' if not outcome.safety_violations else 'BLOCKED'}</span>"]
     fb = (f"<p><span class='badge warn'>GRACEFUL DEGRADATION</span> {html.escape(outcome.fallback_reason)}</p>"
           if outcome.fallback_reason else "")
-    st.markdown(f"<div class='panel'><h4>📺 CNN Live Anchor Briefing (Amazon Bedrock)</h4>{''.join(badges)}{fb}"
+    st.markdown(f"<div class='panel'><h4>📺 Yasitha Ramith Anchor Briefing (Amazon Bedrock)</h4>{''.join(badges)}{fb}"
                 f"<div class='headline'>{html.escape(b.headline)}</div>"
                 f"<div class='briefing'>{html.escape(b.anchor_script)}</div>"
                 f"<p><b>Takeaway:</b> {html.escape(b.key_takeaway)} · <b>Confidence:</b> {b.confidence}</p></div>",

@@ -30,7 +30,7 @@ On every result arrival (button, *Jump to Result #*, or *Auto-Play*):
      *Tight Contest / Swing Division* from turnout %, postal-vote ratio, top-2 margin, minor-candidate
      share and rejected-vote %.
    - **Bedrock anchor briefing**: observer note → PII masking → Claude (Converse + Guardrail) →
-     Pydantic validation → output safety + grounding → *CNN Live Anchor Briefing*.
+     Pydantic validation → output safety + grounding → *Yasitha Ramith Anchor Briefing*.
 
 Demo controls in the sidebar: authentication status and a 401/403 probe, PII & schema audit
 drawer, guardrail trigger tests (unsafe input and unsafe output), *Simulate Bedrock API Outage*,
