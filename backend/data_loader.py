@@ -36,6 +36,18 @@ def vote_breakdown(votes: pd.Series | dict) -> list[dict]:
              "pct": round(100.0 * float(votes[c]) / total, 2)} for k, c in zip(KEYS, VOTE_COLUMNS)]
 
 
+def key_race_card(row: pd.Series) -> dict:
+    """What the CNN-style Key Race Alert shows for one result: title and ranked candidate rows."""
+    is_postal = row["result_type"] == "Postal Votes"
+    ranked = sorted(vote_breakdown(row), key=lambda b: b["votes"], reverse=True)
+    lead = ranked[0]["votes"] - ranked[1]["votes"]
+    for i, b in enumerate(ranked):
+        b["ahead"] = lead if i == 0 else 0
+    return {"title": f"{row['district']} Postal" if is_postal else str(row["division"]),
+            "subtitle": f"{row['district']} District" + (" · Postal Votes" if is_postal else " · Polling Division"),
+            "rows": ranked}
+
+
 def row_facts(row: pd.Series) -> dict:
     """Ground-truth facts for one result: what the FM may say, and what output checks verify."""
     bd = vote_breakdown(row)

@@ -30,13 +30,26 @@ CANDIDATE_SURNAME = {
     "namal": "Rajapaksa",
     "others": "Others",
 }
+# CNN-style desk palette: AKD red, Sajith yellow, Ranil orange, Namal pink, Others ash grey
 CANDIDATE_COLORS = {
-    "akd": "#E4002B",
-    "sajith": "#00A651",
-    "ranil": "#FFB81C",
-    "namal": "#9B59B6",
-    "others": "#8A9BB0",
+    "akd": "#D71920",
+    "sajith": "#FFD200",
+    "ranil": "#F7861E",
+    "namal": "#E8458B",
+    "others": "#A7A9AC",
 }
+# text colour that stays readable on each candidate colour (yellow and ash need dark text)
+CANDIDATE_TEXT_COLORS = {"akd": "#FFFFFF", "sajith": "#111111", "ranil": "#FFFFFF", "namal": "#FFFFFF",
+                         "others": "#111111"}
+# Key Race Alert rows: (first line, big second line, party badge, tag)
+CANDIDATE_CARD = {
+    "akd": ("ANURA KUMARA", "DISSANAYAKE", "NPP", ""),
+    "sajith": ("SAJITH", "PREMADASA", "SJB", ""),
+    "ranil": ("RANIL", "WICKREMESINGHE", "IND", "INCUMBENT"),
+    "namal": ("NAMAL", "RAJAPAKSA", "SLPP", ""),
+    "others": ("ALL OTHER", "CANDIDATES", "", ""),
+}
+CANDIDATE_INITIALS = {"akd": "AKD", "sajith": "SP", "ranil": "RW", "namal": "NR", "others": "OTH"}
 VOTE_COLUMNS = ["akd_votes", "sajith_votes", "ranil_votes", "namal_votes", "others_votes"]
 
 # district -> (approx registered voters, [akd, sajith, ranil, namal, others] share, polling divisions)

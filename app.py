@@ -18,7 +18,8 @@ import streamlit as st
 from backend import data_loader as dl
 from backend.briefing_service import generate_briefing, reset_breaker
 from backend.config import load_settings
-from backend.election_meta import CANDIDATE_COLORS, DISTRICTS, TOTAL_RESULTS
+from backend.election_meta import (CANDIDATE_CARD, CANDIDATE_COLORS, CANDIDATE_INITIALS, CANDIDATE_TEXT_COLORS, DISTRICTS,
+                                   TOTAL_RESULTS)
 from backend.ml_client import MLClient
 
 ROOT = Path(__file__).resolve().parent
@@ -34,9 +35,9 @@ st.set_page_config(page_title="Election Desk 2024 | Key Race Alert", page_icon="
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@400;700&display=swap');
-.stApp { background: radial-gradient(circle at 20% 0%, #13306b 0%, #0a1a3d 45%, #050d22 100%); color: #f4f6fb; }
+.stApp { background: radial-gradient(circle at 20% 0%, #6a6d73 0%, #3d3f44 45%, #1a1b1e 100%); color: #f4f6fb; }
 html, body, [class*="css"] { font-family: 'Roboto Condensed', sans-serif; }
-section[data-testid="stSidebar"] { background: #08132e; border-right: 3px solid #cc0000; }
+section[data-testid="stSidebar"] { background: #1f2024; border-right: 3px solid #cc0000; }
 h1, h2, h3, h4 { font-family: 'Oswald', sans-serif !important; letter-spacing: .5px; color: #fff !important; }
 .topbar { display:flex; justify-content:space-between; align-items:center; background:linear-gradient(90deg,#b30000,#e4002b 55%,#7a0000);
   padding:10px 18px; border-radius:6px; box-shadow:0 4px 18px rgba(0,0,0,.45); }
@@ -47,29 +48,48 @@ h1, h2, h3, h4 { font-family: 'Oswald', sans-serif !important; letter-spacing: .
 @keyframes blink { 50% { opacity:.2; } }
 .counter { font-family:'Oswald'; font-size:30px; font-weight:700; text-align:right; line-height:1; }
 .counter small { display:block; font-size:12px; letter-spacing:2px; font-weight:400; }
-.alert { margin-top:12px; display:flex; border-radius:6px; overflow:hidden; box-shadow:0 0 0 2px #f2c200, 0 6px 24px rgba(242,194,0,.25);
-  animation: slidein .6s ease-out; }
+.kra { margin-top:12px; padding:14px 16px 16px; border-radius:6px; background:linear-gradient(180deg,#d9dadc 0%,#a9abaf 55%,#8d8f94 100%);
+  box-shadow:0 6px 24px rgba(0,0,0,.45); animation: slidein .6s ease-out; }
 @keyframes slidein { from { transform: translateX(-30px); opacity:0; } to { transform:none; opacity:1; } }
-.alert .tag { background:#cc0000; font-family:'Oswald'; font-weight:700; font-size:28px; padding:14px 22px; line-height:1.05; min-width:190px; }
-.alert .tag span { display:block; font-size:14px; color:#f2c200; letter-spacing:2px; }
-.alert .body { background:linear-gradient(90deg,#f2c200,#ffd84d); color:#0a1a3d; padding:12px 22px; flex:1; }
-.alert .body .name { font-family:'Oswald'; font-weight:700; font-size:30px; line-height:1.1; }
-.alert .body .meta { font-size:15px; font-weight:700; letter-spacing:.5px; }
-.panel { background:rgba(8,19,46,.85); border:1px solid #23407d; border-top:4px solid #cc0000; border-radius:6px; padding:12px 16px; margin-top:12px; }
+.kra .head { display:flex; align-items:stretch; background:#fff; }
+.kra .tag { background:#cc0000; color:#fff; font-family:'Oswald'; font-weight:700; font-size:19px; line-height:1.0; padding:8px 12px;
+  text-align:center; min-width:86px; display:flex; flex-direction:column; justify-content:center; }
+.kra .title { color:#111; font-family:'Oswald'; font-weight:700; font-size:54px; line-height:1; padding:6px 16px; text-transform:uppercase;
+  flex:1; display:flex; align-items:center; }
+.kra .num { color:#666; font-family:'Oswald'; font-size:15px; padding:8px 14px; text-align:right; line-height:1.2; }
+.kra .num b { display:block; color:#cc0000; font-size:22px; }
+.kra .sub { display:flex; align-items:center; gap:10px; background:linear-gradient(90deg,#6f7176,#8a8c91); padding:4px 4px; margin-bottom:6px; }
+.kra .race { background:#fff; color:#111; font-family:'Oswald'; font-weight:700; font-size:20px; padding:0 8px; }
+.kra .sub span { color:#fff; font-family:'Oswald'; font-size:16px; letter-spacing:.5px; text-transform:uppercase; }
+.kra .row { display:flex; align-items:stretch; background:#fff; margin-top:6px; height:64px; color:#111; }
+.kra .pic { width:62px; display:flex; flex-direction:column; justify-content:center; align-items:center; font-family:'Oswald';
+  font-weight:700; font-size:18px; line-height:1; }
+.kra .pic small { font-size:11px; font-weight:400; margin-top:4px; }
+.kra .who { flex:1; padding:3px 10px; font-family:'Oswald'; line-height:1.02; }
+.kra .who .first { font-size:20px; }
+.kra .who .last { font-size:30px; font-weight:700; }
+.kra .who .inc { background:#cc0000; color:#fff; font-size:13px; padding:0 5px; margin-left:6px; vertical-align:3px; }
+.kra .votes { font-family:'Oswald'; font-weight:700; font-size:32px; line-height:1.05; text-align:right; padding:4px 12px; display:flex; flex-direction:column;
+  justify-content:flex-end; }
+.kra .votes small { font-size:15px; font-weight:400; color:#8a8a8a; line-height:1; margin-bottom:2px; }
+.kra .pct { width:200px; font-family:'Oswald'; font-weight:700; font-size:44px; display:flex; align-items:center; justify-content:center; }
+.kra .pct sup { font-size:24px; margin-left:2px; }
+.kra .foot { margin-top:8px; color:#1d1d1f; font-weight:700; font-size:14px; letter-spacing:.4px; }
+.panel { background:rgba(28,29,33,.9); border:1px solid #55585f; border-top:4px solid #cc0000; border-radius:6px; padding:12px 16px; margin-top:12px; }
 .panel h4 { margin:0 0 6px 0; font-size:18px; }
-.portal { border-top-color:#f2c200; box-shadow:0 0 22px rgba(242,194,0,.35); }
-.kv { display:flex; gap:18px; flex-wrap:wrap; font-size:14px; color:#c9d4f2; }
+.portal { border-top-color:#ffffff; box-shadow:0 0 22px rgba(255,255,255,.3); }
+.kv { display:flex; gap:18px; flex-wrap:wrap; font-size:14px; color:#d6d8dc; }
 .kv b { color:#fff; font-size:17px; }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:6px; }
-.tile { background:#0d1f4a; border:1px solid #23407d; border-left:6px solid #44536f; border-radius:4px; padding:5px 7px; font-size:12px; }
+.tile { background:#2b2d32; border:1px solid #55585f; border-left:6px solid #6b6e75; border-radius:4px; padding:5px 7px; font-size:12px; }
 .tile b { display:block; font-family:'Oswald'; font-size:14px; }
-.tile.active { outline:3px solid #f2c200; box-shadow:0 0 14px #f2c200; }
+.tile.active { outline:3px solid #ffffff; box-shadow:0 0 14px #ffffff; }
 .badge { display:inline-block; padding:2px 8px; border-radius:3px; font-size:12px; font-weight:700; margin:2px 4px 2px 0; }
 .ok { background:#0f7a3a; } .warn { background:#b36b00; } .bad { background:#a10000; } .info { background:#24508f; }
 .briefing { font-size:17px; line-height:1.45; }
 .headline { font-family:'Oswald'; font-size:24px; color:#f2c200; }
-.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12.5px; white-space:pre-wrap; background:#050d22;
-  padding:8px; border-radius:4px; border:1px solid #23407d; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12.5px; white-space:pre-wrap; background:#1a1b1e;
+  padding:8px; border-radius:4px; border:1px solid #55585f; }
 .ticker { margin-top:14px; background:#cc0000; padding:6px 12px; font-family:'Oswald'; letter-spacing:1px; border-radius:4px; }
 </style>
 """, unsafe_allow_html=True)
@@ -203,21 +223,38 @@ def bars(breakdown: list[dict], height: int = 250) -> go.Figure:
     return fig
 
 
-# ---------------------------------------------------------------------------- top bar + alert
+# ---------------------------------------------------------------------------- top bar + key race alert
+def key_race_alert(row) -> str:
+    card = dl.key_race_card(row)
+    rows = []
+    for b in card["rows"]:
+        k = b["key"]
+        first, last, party, tag = CANDIDATE_CARD[k]
+        col, txt = CANDIDATE_COLORS[k], CANDIDATE_TEXT_COLORS[k]
+        inc = f"<span class='inc'>{tag}</span>" if tag else ""
+        ahead = f"<small>{b['ahead']:,} AHEAD</small>" if b["ahead"] else ""
+        rows.append(
+            f"<div class='row'><div class='pic' style='background:{col};color:{txt}'>{CANDIDATE_INITIALS[k]}<small>{party}</small></div>"
+            f"<div class='who'><div class='first'>{first}{inc}</div><div class='last'>{last}</div></div>"
+            f"<div class='votes'>{ahead}{b['votes']:,}</div>"
+            f"<div class='pct' style='background:{col};color:{txt}'>{b['pct']:.1f}<sup>%</sup></div></div>")
+    return (f"<div class='kra'><div class='head'><div class='tag'>KEY<br>RACE<br>ALERT</div>"
+            f"<div class='title'>{html.escape(card['title'])}</div>"
+            f"<div class='num'>RESULT<b>#{int(row.release_order)}</b>{html.escape(row.announced_at)}</div></div>"
+            f"<div class='sub'><div class='race'>PRESIDENT</div><span>{html.escape(card['subtitle'])}</span></div>"
+            + "".join(rows) +
+            f"<div class='foot'>TURNOUT {row.turnout_pct:.1f}% · VALID {int(row.valid_votes):,} · REJECTED {int(row.rejected_votes):,}"
+            f" · REGISTERED {int(row.registered_voters):,}</div></div>")
+
+
+kra_html = key_race_alert(row)
 st.markdown(f"""
 <div class="topbar">
   <div class="brand"><span class="live">LIVE</span>ELECTION NIGHT IN SRI LANKA
      <small>2024 PRESIDENTIAL ELECTION · ELECTION DESK</small></div>
   <div class="counter">{nat['counted']} / {TOTAL_RESULTS}<small>RESULTS REPORTED</small></div>
 </div>
-<div class="alert">
-  <div class="tag">KEY RACE ALERT<span>RESULT #{int(row.release_order)}</span></div>
-  <div class="body">
-    <div class="name">{html.escape(row.display_name)}</div>
-    <div class="meta">{html.escape(facts['leader_name']).upper()} LEADS BY {facts['margin_pct']:.2f} PTS ·
-      TURNOUT {facts['turnout_pct']:.1f}% · ANNOUNCED {html.escape(row.announced_at)}</div>
-  </div>
-</div>""", unsafe_allow_html=True)
+{kra_html}""", unsafe_allow_html=True)
 
 left, right = st.columns([1.1, 1])
 with left:
@@ -253,7 +290,7 @@ with pl:
 with pr:
     tiles = []
     for t in tallies:
-        color = CANDIDATE_COLORS[t["leader_key"]] if t["leader_key"] else "#44536f"
+        color = CANDIDATE_COLORS[t["leader_key"]] if t["leader_key"] else "#6b6e75"
         cls = "tile active" if t["district"] == row.district else "tile"
         tiles.append(f"<div class='{cls}' style='border-left-color:{color}'><b>{t['district']}</b>"
                      f"{t['reported']} / {t['total']}</div>")
