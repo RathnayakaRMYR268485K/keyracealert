@@ -143,6 +143,10 @@ def build_definition(*, bucket: str, region: str, role_arn: str, package_group: 
                     "Environment": {
                         "SAGEMAKER_PROGRAM": "inference.py",
                         "SAGEMAKER_SUBMIT_DIRECTORY": "/opt/ml/model/code",
+                        # Serverless containers run as a non-root user, so the container's
+                        # `pip install` of the code lands in a user site that is not on sys.path.
+                        # Putting the code dir on PYTHONPATH makes `import inference` work.
+                        "PYTHONPATH": "/opt/ml/model/code",
                         "SAGEMAKER_CONTAINER_LOG_LEVEL": "20",
                         "SAGEMAKER_REGION": region,
                     },
