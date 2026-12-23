@@ -145,7 +145,8 @@ Resources:
                 Action: [cloudformation:CreateStack, cloudformation:UpdateStack, cloudformation:DescribeStacks,
                          cloudformation:DescribeStackEvents, cloudformation:CreateChangeSet,
                          cloudformation:DescribeChangeSet, cloudformation:ExecuteChangeSet,
-                         cloudformation:GetTemplateSummary, cloudformation:DeleteChangeSet]
+                         cloudformation:GetTemplateSummary, cloudformation:DeleteChangeSet,
+                         cloudformation:DeleteStack]
                 Resource:
                   - !Sub 'arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/${ServingStackName}/*'
                   - !Sub 'arn:${AWS::Partition}:cloudformation:${AWS::Region}:aws:transform/*'

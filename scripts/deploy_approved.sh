@@ -25,6 +25,15 @@ fi
 echo "::endgroup::"
 
 echo "::group::2. Deploy serving stack (CloudFormation)"
+# A first deploy that failed leaves the stack in ROLLBACK_COMPLETE (no resources, cannot be
+# updated). Remove it so this deploy can create it again.
+PREV=$(aws cloudformation describe-stacks --stack-name "$STACK" --query 'Stacks[0].StackStatus' \
+  --output text 2>/dev/null || echo NONE)
+if [[ "$PREV" == "ROLLBACK_COMPLETE" ]]; then
+  echo "Stack $STACK is ROLLBACK_COMPLETE from an earlier failed create; deleting it first"
+  aws cloudformation delete-stack --stack-name "$STACK"
+  aws cloudformation wait stack-delete-complete --stack-name "$STACK"
+fi
 aws cloudformation deploy \
   --stack-name "$STACK" \
   --template-file infra/serving.yaml \
