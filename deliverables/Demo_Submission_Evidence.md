@@ -2,7 +2,7 @@
 
 **Student:** Yasitha Ramith · MSc in Data Science and AI, University of Moratuwa  
 **Repository:** https://github.com/RathnayakaRMYR268485K/keyracealert · **Technical note:** [Technical_Decision_Note.pdf](Technical_Decision_Note.pdf) · **Demo script:** [DEMO_SCRIPT_5MIN.md](DEMO_SCRIPT_5MIN.md)  
-**Recorded demo (4:43, voice-over):** `election_desk_final_demo_aws_evidence.mp4` · upload link: `<paste YouTube unlisted / OneDrive link>`. Segment map: 0:00 intro · 0:40 architecture (C1) · 1:08 pipeline + gate (A1, A2) · 1:37 registry (A3) · 1:54 CD + smoke test (A4, A5) · 2:22 desk on AWS (B1, B2) · 2:50 PII + 403 (B3, A5) · 3:12 guardrail (B4) · 3:30 rollback (A6) · 3:50 outage fallback, offline recording (B5) · 4:11 docs + teardown (C2, C3)
+**Recorded demo (4:43, voice-over):** `election_desk_final_demo_aws_evidence.mp4` · upload link: `<paste YouTube unlisted / OneDrive link>`. Segment map: 0:00 intro · 0:39 architecture (C1) · 1:07 pipeline + gate (A1, A2) · 1:35 registry (A3) · 1:52 CD + smoke test (A4, A5) · 2:20 desk on AWS (B1, B2) · 2:48 PII + 403 (B3, A5) · 3:10 guardrail (B4) · 3:28 rollback (A6) · 3:48 outage fallback, offline recording (B5) · 4:09 docs + teardown (C2, C3)
 
 **Cloud run:** AWS account on the free plan, Region `ap-south-1` (Mumbai), 23 December 2026. Every
 step below ran on AWS. All resources were then deleted with `scripts/teardown.sh`. The full log of
