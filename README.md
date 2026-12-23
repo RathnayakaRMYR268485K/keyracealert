@@ -184,9 +184,16 @@ training and `ml.t3.medium` processing, a serverless endpoint billed per request
 Bedrock Haiku calls). Run `scripts/teardown.sh` afterwards.
 
 **0. Prerequisites.** AWS CLI v2 signed in (`aws configure sso` or a profile, never keys in the
-repo), `AWS_REGION=us-east-1`, GitHub CLI optional. In the Bedrock console enable model access
-for the Claude model in `BEDROCK_MODEL_ID` (Claude 3 Haiku is retired; the default is Claude
-Haiku 4.5 through the `global.` cross-region inference profile).
+repo), `AWS_REGION=us-east-1` (or your account's Region, see below), GitHub CLI optional. Claude
+3 Haiku is retired; the default is Claude Haiku 4.5 through the `global.` cross-region inference
+profile. Bedrock enables models on first use, but Anthropic models first need the one-time
+**use case details** form: open Claude Haiku 4.5 in the Bedrock playground and submit it.
+
+*Reference run (new free-plan account, Region `ap-south-1`):* bootstrap, pipeline
+(`--train-on processing`), approval, GitHub CD with the authenticated smoke test, live Bedrock
+briefing through guardrail version 3, and the rollback drill all ran in `ap-south-1`; the
+`global.` Haiku 4.5 profile works from there. A new repo's GitHub OIDC subject carries
+immutable IDs (`repo:Owner@123/repo@456:ref:refs/heads/main`); the deploy role trusts both forms.
 
 **1. Bootstrap** (S3, SageMaker role, Model Package Group, GitHub OIDC role, Guardrail):
 

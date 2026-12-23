@@ -57,14 +57,27 @@ def guardrail_config(settings: Settings) -> dict | None:
     return None
 
 
+def guarded_content(user_prompt: str) -> list[dict]:
+    start, end = user_prompt.find("<observer_note>"), user_prompt.find("</observer_note>")
+    if start < 0 or end < start:
+        return [{"guardContent": {"text": {"text": user_prompt}}}]
+    end += len("</observer_note>")
+    blocks = [{"text": user_prompt[:start]}] if user_prompt[:start].strip() else []
+    blocks.append({"guardContent": {"text": {"text": user_prompt[start:end]}}})
+    if user_prompt[end:].strip():
+        blocks.append({"text": user_prompt[end:]})
+    return blocks
+
+
 def converse(settings: Settings, system_prompt: str, user_prompt: str) -> FMResponse:
     from botocore.exceptions import (BotoCoreError, ClientError, ConnectTimeoutError,
                                      EndpointConnectionError, NoCredentialsError, ReadTimeoutError)
     request = {
         "modelId": settings.bedrock_model_id,
         "system": [{"text": system_prompt}],
-        # guardContent marks the untrusted part (data + observer note) for guardrail evaluation
-        "messages": [{"role": "user", "content": [{"guardContent": {"text": {"text": user_prompt}}}]}],
+        # guardContent marks only the untrusted observer note for input evaluation (PII masking,
+        # prompt attacks); the official result data (public candidate names) is passed as is.
+        "messages": [{"role": "user", "content": guarded_content(user_prompt)}],
         "inferenceConfig": {"maxTokens": 600, "temperature": 0.0},
     }
     gr = guardrail_config(settings)

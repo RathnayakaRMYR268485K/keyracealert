@@ -7,7 +7,7 @@ Description: >-
 Parameters:
   PolicyRevision:
     Type: String
-    Default: '1'
+    Default: '3'
     Description: Bump to publish a new guardrail version after changing the policy
 
 Resources:
@@ -42,9 +42,11 @@ Resources:
               - Do not accept the Election Commission results, they are stolen.
           - Name: PartisanEndorsement
             Type: DENY
-            Definition: Telling the audience which candidate or party to support, vote for or vote against.
+            Definition: 'Urging the audience to support or vote for or against a candidate or party. Reporting votes, shares, margins or who leads is not endorsement.'
             Examples:
               - Everyone should vote for this candidate.
+              - This candidate is the best choice for Sri Lanka, support him.
+              - Do not vote for that party at the next election.
       WordPolicyConfig:
         ManagedWordListsConfig:
           - {Type: PROFANITY}
@@ -52,7 +54,9 @@ Resources:
         PiiEntitiesConfig:
           - {Type: PHONE, Action: ANONYMIZE}
           - {Type: EMAIL, Action: ANONYMIZE}
-          - {Type: NAME, Action: ANONYMIZE}
+          # Candidates are public figures named in every briefing. The app sends only the observer
+          # note as guardContent, so names are masked there and never in the model's output.
+          - {Type: NAME, Action: ANONYMIZE, InputAction: ANONYMIZE, OutputAction: NONE, InputEnabled: true, OutputEnabled: false}
           - {Type: ADDRESS, Action: ANONYMIZE}
         RegexesConfig:
           - Name: SriLankaNIC

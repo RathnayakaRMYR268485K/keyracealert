@@ -113,3 +113,11 @@ def test_parse_json_handles_fences():
     with pytest.raises(ValueError):
         parse_json_object("no json")
     assert json.loads('{"a": 1}')
+
+
+def test_only_observer_note_is_guard_content():
+    from backend.bedrock_client import guarded_content
+    blocks = guarded_content("<result_data>{}</result_data>\n<observer_note>Call 0771234567</observer_note>")
+    assert blocks[0] == {"text": "<result_data>{}</result_data>\n"}
+    assert blocks[1]["guardContent"]["text"]["text"].startswith("<observer_note>")
+    assert len(blocks) == 2
