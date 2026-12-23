@@ -36,15 +36,22 @@ jobs:
     env:
       MODEL_PACKAGE_ARN: ${{ github.event.client_payload.model_package_arn || inputs.model_package_arn }}
       SERVING_STACK: election-desk-serving
-      CFN_EXECUTION_ROLE_ARN: ${{ vars.CFN_EXECUTION_ROLE_ARN }}
-      SERVING_MODEL_ROLE_ARN: ${{ vars.SERVING_MODEL_ROLE_ARN }}
+      CFN_EXECUTION_ROLE_ARN: ${{ vars.CFN_EXECUTION_ROLE_ARN || secrets.CFN_EXECUTION_ROLE_ARN }}
+      SERVING_MODEL_ROLE_ARN: ${{ vars.SERVING_MODEL_ROLE_ARN || secrets.SERVING_MODEL_ROLE_ARN }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Validate input
+        env:
+          HAVE_REGION: ${{ (vars.AWS_REGION || secrets.AWS_REGION) != '' }}
+          HAVE_ROLE: ${{ (vars.AWS_DEPLOY_ROLE_ARN || secrets.AWS_DEPLOY_ROLE_ARN) != '' }}
         run: |
+          # Accepts the settings as repository Variables (preferred) or Secrets.
+          [[ "$HAVE_REGION" == "true" ]] || { echo "::error::Set AWS_REGION under Settings > Secrets and variables > Actions > Variables"; exit 1; }
+          [[ "$HAVE_ROLE" == "true" ]] || { echo "::error::Set AWS_DEPLOY_ROLE_ARN under Settings > Secrets and variables > Actions > Variables"; exit 1; }
+          [[ -n "$CFN_EXECUTION_ROLE_ARN" && -n "$SERVING_MODEL_ROLE_ARN" ]] || { echo "::error::Set CFN_EXECUTION_ROLE_ARN and SERVING_MODEL_ROLE_ARN (Actions variables)"; exit 1; }
           if [[ ! "$MODEL_PACKAGE_ARN" =~ ^arn:aws[a-z-]*:sagemaker:[a-z0-9-]+:[0-9]{12}:model-package/.+/[0-9]+$ ]]; then
             echo "::error::Invalid or missing versioned model package ARN"; exit 1
           fi
@@ -59,8 +66,8 @@ jobs:
       - name: Assume deploy role via OIDC
         uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN || secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || secrets.AWS_REGION }}
 
       - name: Deploy approved package and verify endpoint
         run: bash scripts/deploy_approved.sh "$MODEL_PACKAGE_ARN"
