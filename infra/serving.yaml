@@ -82,7 +82,7 @@ Resources:
       Role: !GetAtt ProxyRole.Arn
       Environment:
         Variables:
-          ENDPOINT_NAME: !Ref Endpoint
+          ENDPOINT_NAME: !GetAtt Endpoint.EndpointName  # !Ref returns the ARN
           EXPECTED_MODEL_VERSION: !Ref ModelVersion
           MODEL_PACKAGE_ARN: !Ref ModelPackageArn
       Code:
@@ -110,7 +110,7 @@ Resources:
                                                  ContentType="application/json", Accept="application/json",
                                                  Body=json.dumps({"features": feats}))
               except Exception as exc:
-                  print(json.dumps({"level": "ERROR", "error": type(exc).__name__}))
+                  print(json.dumps({"level": "ERROR", "error": type(exc).__name__, "detail": str(exc)[:300]}))
                   return reply(502, {"error": "model_unavailable"})
               result = json.loads(resp["Body"].read())
               pred = result["predictions"][0]
