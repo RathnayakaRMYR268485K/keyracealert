@@ -123,7 +123,15 @@ Resources:
             Condition:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
-                token.actions.githubusercontent.com:sub: !Sub 'repo:${GitHubRepository}:ref:refs/heads/main'
+              # Newer repos send a subject with immutable IDs, e.g.
+              # repo:Owner@123/repo@456:ref:refs/heads/main - accept both forms, main branch only.
+              StringLike:
+                token.actions.githubusercontent.com:sub:
+                  - !Sub 'repo:${GitHubRepository}:ref:refs/heads/main'
+                  - !Sub
+                    - 'repo:${Owner}@*/${Repo}@*:ref:refs/heads/main'
+                    - Owner: !Select [0, !Split ['/', !Ref GitHubRepository]]
+                      Repo: !Select [1, !Split ['/', !Ref GitHubRepository]]
       Policies:
         - PolicyName: DeployApprovedModel
           PolicyDocument:
