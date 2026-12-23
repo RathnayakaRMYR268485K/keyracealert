@@ -1,7 +1,7 @@
 # Demonstration and supporting evidence
 
-**Student:** Yasitha Ramith · MSc in Data Science and AI, University of Moratuwa
-**Repository:** https://github.com/RathnayakaRMYR268485K/keyracealert · **Technical note:** [Technical_Decision_Note.pdf](Technical_Decision_Note.pdf) · **Demo script:** [DEMO_SCRIPT_5MIN.md](DEMO_SCRIPT_5MIN.md)
+**Student:** Yasitha Ramith · MSc in Data Science and AI, University of Moratuwa  
+**Repository:** https://github.com/RathnayakaRMYR268485K/keyracealert · **Technical note:** [Technical_Decision_Note.pdf](Technical_Decision_Note.pdf) · **Demo script:** [DEMO_SCRIPT_5MIN.md](DEMO_SCRIPT_5MIN.md)  
 **Recorded demo (≤ 5 min):** `<paste YouTube unlisted / OneDrive link>`
 
 **Cloud run:** AWS account on the free plan, Region `ap-south-1` (Mumbai), 23 December 2026. Every
