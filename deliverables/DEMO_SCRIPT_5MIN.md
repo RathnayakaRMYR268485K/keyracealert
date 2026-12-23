@@ -1,5 +1,14 @@
 # 4.5-minute demonstration script (limit: 5:00)
 
+> **After teardown (23 Dec 2026):** the AWS resources from the reference run were deleted to stop
+> cost. Record the app in **offline mode** (default `.env`), and for each cloud step show the AWS
+> evidence instead: `evidence/screenshots/02-04` (desk against AWS: authenticated 200, 403, live
+> Bedrock briefing, guardrail block), GitHub runs
+> [51307408678](https://github.com/RathnayakaRMYR268485K/keyracealert/actions/runs/51307408678) (CD +
+> smoke test) and [51309769760](https://github.com/RathnayakaRMYR268485K/keyracealert/actions/runs/51309769760)
+> (rollback v3 → v2), and `evidence/AWS_RUN_EVIDENCE.md`. To demo live again, rerun the README
+> runbook (about 40 minutes).
+
 **Before recording (not on camera)**
 
 - Serving stack deployed by `deploy_model.yml` from an **Approved** package; `.env` set to
