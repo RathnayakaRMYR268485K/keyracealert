@@ -1,0 +1,29 @@
+##[group]4. Authenticated smoke test + deployed version check
+{
+  "predictUrl": "https://ivu75gc7bf.execute-api.ap-south-1.amazonaws.com/prod/predict",
+  "authenticated": {
+    "status": 200,
+    "body": {
+      "label": "High-Margin Stronghold",
+      "probability": 0.9362,
+      "modelVersion": "v2",
+      "expectedModelVersion": "v2",
+      "modelPackageArn": "arn:aws:sagemaker:ap-south-1:312057052071:model-package/election-desk-race-classifier/2",
+      "endpointName": "election-desk-serving-endpoint",
+      "latencyMs": 212
+    }
+  },
+  "unauthenticated": {
+    "status": 403,
+    "body": {
+      "message": "Forbidden"
+    }
+  },
+  "checks": {
+    "authenticated_call_200": true,
+    "unauthenticated_call_403": true,
+    "model_version_matches": true,
+    "package_matches": true
+  }
+}
+SMOKE TEST PASSED

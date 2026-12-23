@@ -1,0 +1,6 @@
+v3   Approved               release=v3           macroF1=0.9428 swingRecall=0.9338
+     arn:aws:sagemaker:ap-south-1:312057052071:model-package/election-desk-race-classifier/3
+v2   Approved               release=v2           macroF1=0.9428 swingRecall=0.9338
+     arn:aws:sagemaker:ap-south-1:312057052071:model-package/election-desk-race-classifier/2
+v1   Rejected               release=v1           macroF1=0.9428 swingRecall=0.9338
+     arn:aws:sagemaker:ap-south-1:312057052071:model-package/election-desk-race-classifier/1

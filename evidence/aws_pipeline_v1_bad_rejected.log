@@ -1,0 +1,9 @@
+Updated pipeline election-desk-race-classifier
+Started arn:aws:sagemaker:ap-south-1:312057052071:pipeline/election-desk-race-classifier/execution/00uh39s4fwid
+  TrainModel             Executing
+  EvaluateModel          Executing
+  TrainModel             Succeeded
+  RejectBelowThreshold   Failed - Candidate failed the release gate (macro-F1 >= 0.80 and swing recall >= 0.70). Not registered.
+  CheckReleaseCriteria   Succeeded
+  EvaluateModel          Succeeded
+Pipeline execution finished: Failed

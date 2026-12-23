@@ -1,0 +1,2 @@
+Currently deployed : arn:aws:sagemaker:ap-south-1:312057052071:model-package/election-desk-race-classifier/3
+Rollback target    : arn:aws:sagemaker:ap-south-1:312057052071:model-package/election-desk-race-classifier/2 (release v2)
