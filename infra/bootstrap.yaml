@@ -58,6 +58,7 @@ Resources:
                   - sagemaker:CreateModelPackage
                   - sagemaker:DescribeModelPackage
                   - sagemaker:DescribeModelPackageGroup
+                  - sagemaker:CreateModelPackageGroup  # RegisterModel step calls it (no-op when the group exists)
                   - sagemaker:AddTags
                   - sagemaker:CreateExperiment
                   - sagemaker:CreateTrial

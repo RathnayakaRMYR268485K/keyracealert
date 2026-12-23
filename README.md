@@ -214,6 +214,12 @@ python scripts/run_sagemaker_pipeline.py --model-version v1 --wait
 python scripts/run_sagemaker_pipeline.py --model-version v1-bad --simulate-bad-model --wait   # fails at RejectBelowThreshold
 ```
 
+New AWS accounts (free plan) have two catches. Regional services only work in the Region chosen at sign-up
+(set `AWS_REGION`, e.g. `ap-south-1`), and every CPU *training* instance quota starts at 0 (GPU ones sit at
+"waiting for capacity"). Add `--train-on processing` to both commands: TrainModel then runs the same `train.py`
+in an `ml.t3.medium` Processing job (quota 4 on new accounts) and writes the same `model.tar.gz`, so the gate,
+registry and serving are unchanged. The reference run in `ap-south-1` used this mode.
+
 **4. Review and approve** in SageMaker Studio (*Models → Registered models*) or:
 
 ```bash

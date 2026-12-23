@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 from ml_pipeline.pipeline_definition import PIPELINE_NAME, SKLEARN_FRAMEWORK_VERSION, build_definition  # noqa: E402
 
 CODE_DIR = ROOT / "ml_pipeline" / "code"
-CODE_FILES = ["train.py", "evaluate.py", "inference.py", "common.py"]
+CODE_FILES = ["train.py", "train_processing.py", "evaluate.py", "inference.py", "common.py"]
 
 
 def stack_outputs(cfn, stack: str) -> dict:
@@ -55,13 +55,14 @@ def upload_release(s3, bucket: str, prefix: str) -> None:
 
 def upsert_pipeline(sm, definition: dict, role_arn: str) -> None:
     body = json.dumps(definition)
-    try:
+    existing = sm.list_pipelines(PipelineNamePrefix=PIPELINE_NAME)["PipelineSummaries"]
+    if any(p["PipelineName"] == PIPELINE_NAME for p in existing):
+        sm.update_pipeline(PipelineName=PIPELINE_NAME, PipelineDefinition=body, RoleArn=role_arn)
+        print(f"Updated pipeline {PIPELINE_NAME}")
+    else:
         sm.create_pipeline(PipelineName=PIPELINE_NAME, PipelineDefinition=body, RoleArn=role_arn,
                            PipelineDescription="Election desk race classifier: train, evaluate, gate, register")
         print(f"Created pipeline {PIPELINE_NAME}")
-    except sm.exceptions.ResourceInUse:
-        sm.update_pipeline(PipelineName=PIPELINE_NAME, PipelineDefinition=body, RoleArn=role_arn)
-        print(f"Updated pipeline {PIPELINE_NAME}")
 
 
 def wait(sm, arn: str) -> str:
@@ -85,6 +86,11 @@ def main() -> int:
     p.add_argument("--simulate-bad-model", action="store_true")
     p.add_argument("--bootstrap-stack", default=os.getenv("BOOTSTRAP_STACK", "election-desk-bootstrap"))
     p.add_argument("--wait", action="store_true")
+    p.add_argument("--training-instance-type", default=os.getenv("TRAINING_INSTANCE_TYPE", "ml.m5.large"),
+                   help="instance for a Training-job TrainModel step")
+    p.add_argument("--train-on", choices=["training", "processing"], default=os.getenv("TRAIN_ON", "training"),
+                   help="processing = run train.py in an ml.t3.medium Processing job (for new accounts whose "
+                        "training-instance quotas are 0)")
     a = p.parse_args()
 
     session = boto3.Session()
@@ -95,7 +101,8 @@ def main() -> int:
     prefix = f"releases/{a.model_version}"
     upload_release(session.client("s3"), bucket, prefix)
     definition = build_definition(bucket=bucket, region=region, role_arn=role_arn, package_group=group,
-                                  sklearn_image=sklearn_image(region), release_prefix=prefix)
+                                  sklearn_image=sklearn_image(region), release_prefix=prefix,
+                                  train_on=a.train_on)
     sm = session.client("sagemaker")
     upsert_pipeline(sm, definition, role_arn)
     arn = sm.start_pipeline_execution(
@@ -104,6 +111,7 @@ def main() -> int:
         PipelineParameters=[
             {"Name": "ModelVersion", "Value": a.model_version},
             {"Name": "SimulateBadModel", "Value": "true" if a.simulate_bad_model else "false"},
+            {"Name": "TrainingInstanceType", "Value": a.training_instance_type},
         ],
     )["PipelineExecutionArn"]
     print(f"Started {arn}")

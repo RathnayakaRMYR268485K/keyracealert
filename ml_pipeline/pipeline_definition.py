@@ -16,10 +16,17 @@ SKLEARN_FRAMEWORK_VERSION = "1.4-2"
 
 
 def build_definition(*, bucket: str, region: str, role_arn: str, package_group: str,
-                     sklearn_image: str, release_prefix: str) -> dict:
-    """release_prefix e.g. 'releases/v1' - holds code/, sourcedir.tar.gz and data/ for the run."""
+                     sklearn_image: str, release_prefix: str, train_on: str = "training") -> dict:
+    """release_prefix e.g. 'releases/v1' - holds code/, sourcedir.tar.gz and data/ for the run.
+
+    train_on="processing" runs the same train.py in a Processing job (ml.t3.medium) for accounts
+    whose training-instance quotas are all 0; the rest of the pipeline is identical.
+    """
     s3 = f"s3://{bucket}/{release_prefix}"
     model_uri = {"Get": "Steps.TrainModel.ModelArtifacts.S3ModelArtifacts"}
+    if train_on == "processing":
+        model_uri = {"Std:Join": {"On": "/", "Values": [
+            f"s3://{bucket}/training-output", {"Get": "Execution.PipelineExecutionId"}, "model.tar.gz"]}}
     report_prefix = {"Std:Join": {"On": "/", "Values": [
         f"s3://{bucket}/evaluation-output", {"Get": "Execution.PipelineExecutionId"}]}}
     report_uri = {"Std:Join": {"On": "/", "Values": [
@@ -58,6 +65,33 @@ def build_definition(*, bucket: str, region: str, role_arn: str, package_group: 
             "S3Uri": uri, "LocalPath": f"/opt/ml/processing/{name}", "S3DataType": "S3Prefix",
             "S3InputMode": "File", "S3DataDistributionType": "FullyReplicated"}}
 
+    if train_on == "processing":
+        training = {
+            "Name": "TrainModel",
+            "Type": "Processing",
+            "Arguments": {
+                "RoleArn": role_arn,
+                "AppSpecification": {
+                    "ImageUri": sklearn_image,
+                    "ContainerEntrypoint": ["python3", "/opt/ml/processing/code/train_processing.py"],
+                    "ContainerArguments": [
+                        "--train", "/opt/ml/processing/train",
+                        "--output", "/opt/ml/processing/model",
+                        "--model-version", {"Get": "Parameters.ModelVersion"},
+                        "--simulate-bad-model", {"Get": "Parameters.SimulateBadModel"},
+                    ],
+                },
+                "ProcessingInputs": [proc_input("train", f"{s3}/data/train"), proc_input("code", f"{s3}/code")],
+                "ProcessingOutputConfig": {"Outputs": [{"OutputName": "model", "S3Output": {
+                    "S3Uri": {"Std:Join": {"On": "/", "Values": [
+                        f"s3://{bucket}/training-output", {"Get": "Execution.PipelineExecutionId"}]}},
+                    "LocalPath": "/opt/ml/processing/model", "S3UploadMode": "EndOfJob"}}]},
+                "ProcessingResources": {"ClusterConfig": {
+                    "InstanceCount": 1, "InstanceType": "ml.t3.medium", "VolumeSizeInGB": 5}},
+                "StoppingCondition": {"MaxRuntimeInSeconds": 900},
+            },
+        }
+
     evaluation = {
         "Name": "EvaluateModel",
         "Type": "Processing",
@@ -88,6 +122,9 @@ def build_definition(*, bucket: str, region: str, role_arn: str, package_group: 
         },
     }
 
+    if train_on == "processing":  # model_uri is a plain path here, so declare the ordering explicitly
+        evaluation["DependsOn"] = ["TrainModel"]
+
     register = {
         "Name": "RegisterCandidate",
         "Type": "RegisterModel",
@@ -97,7 +134,7 @@ def build_definition(*, bucket: str, region: str, role_arn: str, package_group: 
             "ModelApprovalStatus": "PendingManualApproval",
             "CustomerMetadataProperties": {
                 "ModelVersion": {"Get": "Parameters.ModelVersion"},
-                "ReleaseGate": "macro_f1>=MinimumMacroF1 AND swing_recall>=MinimumSwingRecall",
+                "ReleaseGate": "macro_f1 at least 0.80 and swing_recall at least 0.70",  # no < > allowed
             },
             "InferenceSpecification": {
                 "Containers": [{
